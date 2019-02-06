@@ -7,7 +7,7 @@ BigSQL -> Configs -> Advanced bigsql-users-env
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-06%2014-52-55.png)
 If not, activate and restart BigSQL. After enabling, verify that */etc/pam.d/db2 file* exists.
 # Modify /etc/pam.d/db2 file
-Replace all *pam_ldap.so* with *pam_sss.so*. After modification the file should be like:
+Replace all *pam_ldap.so* with *pam_sss.so*. After modification, the file should be like:
 ```
 #%PAM-1.0
 
