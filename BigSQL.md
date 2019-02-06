@@ -4,4 +4,28 @@ https://www.ibm.com/support/knowledgecenter/en/SSCRJT_5.0.4/com.ibm.swg.im.bigsq
 # Verify that PAM is enabled.
 BigSQL -> Configs -> Advanced bigsql-users-env
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-06%2014-52-55.png)
-If not, activate and restart BigSQL
+If not, activate and restart BigSQL. After enabling, verify that */etc/pam.d/db2 file* exists.
+# Modify /etc/pam.d/db2 file
+Replace all *pam_ldap.so* with *pam_sss.so*. After modification the file should look
+```
+#%PAM-1.0
+
+auth    required    pam_env.so
+auth    sufficient  pam_unix.so likeauth nullok
+auth    sufficient  pam_sss.so use_first_pass
+auth    required    pam_deny.so
+
+account  required   pam_unix.so
+account  sufficient pam_succeed_if.so uid < 100 quiet
+account  sufficient pam_sss.so
+account  required   pam_permit.so
+
+password requisite  pam_cracklib.so retry=3 dcredit=-1 ucredit=-1
+password sufficient pam_unix.so nullok use_authtok md5 shadowremember=3
+password sufficient pam_sss.so  use_first_pass
+password required   pam_deny.so
+
+session  required   pam_limits.so
+session  required   pam_unix.so
+```
+
