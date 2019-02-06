@@ -41,4 +41,16 @@ Enter current password for user1:
  SQL authorization ID   = USER1
  Local database alias   = BIGSQL
 ```
+Check group membership for user
+> db2 "SELECT VARCHAR(GROUP,20)  FROM TABLE (SYSPROC.AUTH_LIST_GROUPS_FOR_AUTHID('user2'))"
+```
+GROUP               
+--------------------
+CENTOSGROUP         
+DOMAIN USERS        
+
+  2 record(s) selected.
+```
+
+
 
