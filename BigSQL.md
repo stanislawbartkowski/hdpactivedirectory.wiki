@@ -1,12 +1,13 @@
 # BigSQL and Active Directory
 As a default, only Linux local user can connect to BigSQL. After cluster Kerberization, several steps should be undertaken to allow also AD user to connect. 
 https://www.ibm.com/support/knowledgecenter/en/SSCRJT_5.0.4/com.ibm.swg.im.bigsql.doc/doc/bi_admin_biga_enable_authentication.html
+After the change, only AD authentication is enabled. It does not allow passwordless connection by using Kerberos ticket.
 # Verify that PAM is enabled.
 BigSQL -> Configs -> Advanced bigsql-users-env
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-06%2014-52-55.png)
 If not, activate and restart BigSQL. After enabling, verify that */etc/pam.d/db2 file* exists.
 # Modify /etc/pam.d/db2 file
-Replace all *pam_ldap.so* with *pam_sss.so*. After modification the file should look
+Replace all *pam_ldap.so* with *pam_sss.so*. After modification the file should be like:
 ```
 #%PAM-1.0
 
@@ -27,5 +28,17 @@ password required   pam_deny.so
 
 session  required   pam_limits.so
 session  required   pam_unix.so
+```
+# Verify 
+Try to connect as AD user.
+> db2 connect to bigsql user user1
+```
+Enter current password for user1: 
+
+   Database Connection Information
+
+ Database server        = DB2/LINUXX8664 11.1.9.0
+ SQL authorization ID   = USER1
+ Local database alias   = BIGSQL
 ```
 
