@@ -95,7 +95,7 @@ In Knox configuration panel, replace plain password with the alias and restart K
 <param>
         <name>main.ldapRealm.contextFactory.systemPassword</name>
         <value>${ALIAS=ldapbinddnpassword}</value>
-    </param>
+</param>
 ```
 
 
