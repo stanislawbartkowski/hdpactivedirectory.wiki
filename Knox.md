@@ -58,5 +58,20 @@ LDAP authentication successful!
 Run knoxcli.sh command with --d parameters. It produces more versbose output.
 > knoxcli.sh system-user-auth-test --cluster default --d<br>
 
-Also browse through Knox diagnostic log file.
+Also, browse through Knox diagnostic log file.
 > ll -ltr  /var/log/knox/
+## Knox and secure LDAP AD connection
+https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/setting_up_ldap_authentication.html
+Import AD CA into JVM keystore. Important: it should be done on host where Knox is installed, not Ambari server host.
+> keytool -import -trustcacerts --file /root/ad.cert  -keystore /var/lib/knox/data-2.6.5.1050-37/security/keystores/gateway.jks<br>
+
+Replace JVM **--keystore** parameter with file path appropriate to your environment.<br> In Knox configuration panel replace *ldap* with *ldaps* and restart Knox servive.
+```
+      <param name="main.ldapRealm.contextFactory.url"  value="ldaps://verse1.fyre.net"/>
+```
+Test Knox again.
+> knoxcli.sh system-user-auth-test --cluster default<br>
+> knoxcli.sh user-auth-test --u user1 --cluster default 
+
+
+
