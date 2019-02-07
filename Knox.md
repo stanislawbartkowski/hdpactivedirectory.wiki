@@ -119,7 +119,19 @@ Prepare, copy and paste configuration parametr to enable group membership. The p
 <param name="main.ldapRealm.groupIdAttribute" value="sAMAccountName"/>
 <param name="main.ldapRealm.memberAttribute" value="member"/>
 ```
-Several explanations:
-*main.ldapRealm.memberAttributeValueTemplate* can be deduced from AD account properties.
- 
+Several explanations.<br>
 
+*main.ldapRealm.memberAttributeValueTemplate* can be deduced from AD account properties.
+ ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-07%2020-07-16.png)
+DN for *user1* account is *CN=User1,CN=centos,DC=fyre,DC=net*. So the template to extract the user name is *CN={0},CN=centos,DC=fyre,DC=net*<br>
+
+*main.ldapRealm.memberAttribute* is the LDAP attribute in AD group property where group members are stored.
+![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-07%2020-12-15.png)
+
+Save the configuration and restart Knox. Run the test (mark --g option).
+> knoxcli.sh user-auth-test --u user1 --cluster default --g
+```
+Password: 
+LDAP authentication successful!
+user1 is a member of: centosgroup
+```
