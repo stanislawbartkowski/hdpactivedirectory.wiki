@@ -75,7 +75,7 @@ Test Knox again.
 ## LDAP search password encryption
 No one is happy seeing a password in plain text. The solution is to encrypt the password in keystore.<br>
 https://community.hortonworks.com/content/supportkb/151104/how-to-encrypt-the-ldap-password-in-a-knox-topolog.html<br>
-First thing to do is to import the password into Knox secure store. The password alias heare is *ldcSystemPassword*
+First thing to do is to import the password into Knox secure store. The password alias heare is *ldapbinddnpassword*
 > knoxcli.sh create-alias ldapbinddnpassword --cluster default  --value xxxxxxxx<br>
 ```
 ldapbinddnpassword has been successfully created.
