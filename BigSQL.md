@@ -41,7 +41,7 @@ Enter current password for user1:
  SQL authorization ID   = USER1
  Local database alias   = BIGSQL
 ```
-Check group membership for a user
+Check group membership for a user. It demonstrates how group membership is recognized by BigSQL. It should reflect Linux/AD membership.
 > db2 "SELECT VARCHAR(GROUP,20)  FROM TABLE (SYSPROC.AUTH_LIST_GROUPS_FOR_AUTHID('user2'))"
 ```
 GROUP               
