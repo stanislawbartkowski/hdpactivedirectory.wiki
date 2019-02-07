@@ -11,12 +11,52 @@ Enable secure LDAP connection.
 
 Collect all necessary data:<br>
 
-| Information | Example
-|---|--|
-| Active Directory CA certificate for secure LDAP| /root/ad.cert
-| AD container for Knox users | CN=centos,DC=fyre,DC=net
-| AD read only account able to scan the container | CN=hadoopsearch,CN=centos,DC=fyre,DC=net
-| Password | ****
-| AD LDAP URL | ldap://verse1/fyre.net
-## Enable Knox for AD
-https://cwiki.apache.org/confluence/display/KNOX/Using+Apache+Knox+with+ActiveDirectory<br>
+| Information | Knox configuration key | Example
+|---|--|--|
+| Active Directory CA certificate for secure LDAP| | /root/ad.cert
+| AD container for Knox users | main.ldapRealm.contextFactory.url | CN=centos,DC=fyre,DC=net
+| AD read only account able to scan the container | ain.ldapRealm.contextFactory.systemUsername | CN=hadoopsearch,CN=centos,DC=fyre,DC=net
+| Password | main.ldapRealm.contextFactory.systemPassword | ****
+| AD LDAP URL | main.ldapRealm.searchBase | ldap://verse1/fyre.net
+## Enable Knox for non-secure AD LDAP
+### Configure
+https://cwiki.apache.org/confluence/display/KNOX/Using+Apache+Knox+with+ActiveDirectory<br>Let's start with "Sample 3". This configuration allows AD user in *CN=centos,DC=fyre,DC=net* container to authenticate using over npn-secure LDAP connection.
+Prepare *provider* configuration.
+```XML
+ <provider>
+      <role>authentication</role>
+      <name>ShiroProvider</name>
+      <enabled>true</enabled>
+      <param name="main.ldapRealm" value="org.apache.hadoop.gateway.shirorealm.KnoxLdapRealm"/>
+      <param name="main.ldapContextFactory" value="org.apache.hadoop.gateway.shirorealm.KnoxLdapContextFactory"/>
+      <param name="main.ldapRealm.contextFactory"  value="$ldapContextFactory"/>
+
+      <param name="main.ldapRealm.contextFactory.url"  value="ldap://verse1.fyre.net"/>
+      <param name="main.ldapRealm.contextFactory.systemUsername"  value="CN=hadoopsearch,CN=centos,DC=fyre,DC=net"/>
+      <param name="main.ldapRealm.contextFactory.systemPassword" value="*******"/>
+
+      <param name="main.ldapRealm.searchBase" value="CN=centos,DC=fyre,DC=net"/>
+      <param name="main.ldapRealm.userSearchAttributeName" value="sAMAccountName"/>
+      <param name="main.ldapRealm.userObjectClass" value="person"/>
+
+      <param name="urls./**" value="authcBasic"/>
+    </provider>
+```
+Prepare, copy and paste the configuration into Ambari -> Knox -> Advanced topology. Replace existing *provider* definition valid for Demo OpenLDAP. Restart Knox.
+### Test 
+Test the configuration using command line. 
+> knoxcli.sh system-user-auth-test --cluster default 
+```
+System LDAP Bind successful.
+```
+> knoxcli.sh user-auth-test --u user1 --cluster default 
+```
+Password: 
+LDAP authentication successful!
+```
+## Troubleshooting
+Run knoxcli.sh command with --d parameters. It produces more versbose output.
+> knoxcli.sh system-user-auth-test --cluster default --d<br>
+
+Also browse through Knox diagnostic log file.
+> ll -ltr  /var/log/knox/
