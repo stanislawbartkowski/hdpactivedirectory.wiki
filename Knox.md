@@ -97,5 +97,29 @@ In Knox configuration panel, replace plain password with the alias and restart K
         <value>${ALIAS=ldapbinddnpassword}</value>
 </param>
 ```
+# Enable Knox AD membership.
+So far, only user authentication is enabled. Next step is to allow authorization, assign user to the groups. Before that, several additional information should be collected.
 
+| Information | Knox configuration key | Example
+|---|--|--|
+| AD container for users | main.ldapRealm.userSearchBase | CN=centos,DC=fyre,DC=net
+| AD container for groups, could be the same or different as for users | main.ldapRealm.groupSearchBase | CN=centos,DC=fyre,DC=net
+| Pattern to extract user name from user DN | main.ldapRealm.memberAttributeValueTemplate | CN={0},CN=centos,DC=fyre,DC=net
+
+Prepare, copy and paste configuration parametr to enable group membership. The parameters should be added to `<provider>` definition in "Advanced topology" tab.
+
+```
+<param name ="main.ldapGroupContextFactory" value="org.apache.hadoop.gateway.shirorealm.KnoxLdapContextFactory" />
+<param name="main.ldapRealm.memberAttributeValueTemplate" value="CN={0},CN=centos,DC=fyre,DC=net"/>
+<param name="main.ldapRealm.authorizationEnabled" value="true"/>
+
+<param name="main.ldapRealm.userSearchBase" value="CN=centos,DC=fyre,DC=net"/>
+<param name="main.ldapRealm.groupSearchBase" value="CN=centos,DC=fyre,DC=net"/>
+<param name="main.ldapRealm.groupObjectClass" value="group"/>
+<param name="main.ldapRealm.groupIdAttribute" value="sAMAccountName"/>
+<param name="main.ldapRealm.memberAttribute" value="member"/>
+```
+Several explanations:
+*main.ldapRealm.memberAttributeValueTemplate* can be deduced from AD account properties.
+ 
 
