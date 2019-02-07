@@ -72,6 +72,30 @@ Replace JVM **--keystore** parameter with file path appropriate to your environm
 Test Knox again.
 > knoxcli.sh system-user-auth-test --cluster default<br>
 > knoxcli.sh user-auth-test --u user1 --cluster default 
+## LDAP search password encryption
+No one is happy seeing a password in plain text. The solution is to encrypt the password in keystore.<br>
+https://community.hortonworks.com/content/supportkb/151104/how-to-encrypt-the-ldap-password-in-a-knox-topolog.html<br>
+First thing to do is to import the password into Knox secure store. The password alias heare is *ldcSystemPassword*
+> knoxcli.sh create-alias ldapbinddnpassword --cluster default  --value xxxxxxxx<br>
+```
+ldapbinddnpassword has been successfully created.
 
+```
+Verify that alias is enlisted in keystore.
+> knoxcli.sh list-alias --cluster default<br>
+```
+Listing aliases for: default
+ldapbinddnpassword
+encryptquerystring
+
+2 items.
+```
+In Knox configuration panel, replace plain password with the alias and restart Knox
+```XML
+<param>
+        <name>main.ldapRealm.contextFactory.systemPassword</name>
+        <value>${ALIAS=ldapbinddnpassword}</value>
+    </param>
+```
 
 
