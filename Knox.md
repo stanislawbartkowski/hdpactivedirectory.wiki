@@ -61,7 +61,7 @@ Run knoxcli.sh command with --d parameters. It produces more versbose output.
 Also, browse through Knox diagnostic log file.
 > ll -ltr  /var/log/knox/
 ## Knox and secure LDAP AD connection
-https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/setting_up_ldap_authentication.html
+https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/setting_up_ldap_authentication.html<br>
 Import AD CA into JVM keystore. Important: it should be done on host where Knox is installed, not Ambari server host.
 > keytool -import -trustcacerts --file /root/ad.cert  -keystore /var/lib/knox/data-2.6.5.1050-37/security/keystores/gateway.jks<br>
 
