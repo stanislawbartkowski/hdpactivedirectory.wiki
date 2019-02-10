@@ -1,0 +1,26 @@
+# WebHDFS - Knox
+On this page is described how to enable and verify the WebHDFS service availability through Knox. In production environment, it is not recommended to expose WebHDFS service directly to outside world because of potential security risk. Knox serves as a proxy medium between external consumers and internal HDP cluster.
+# Test WebHDFS directly
+The first thing to do is to verify that WebHDFS is active and responding while accessed directly.<br> 
+Identify the hostname of NameNode and make sure that WebHDFS is enabled. Assume that hostname is *a1.fyre.ibm.com*. Usually, this test should be conducted from one of the hosts participating in the cluster or on edge node.<br>
+Make sure that Kerberos ticket is obtained or run *kinit* command. The response body should return the content of HDFS root directory in JSON format.
+> curl -i -k --negotiate -u :  -X GET http://a1:50070/webhdfs/v1/?op=LISTSTATUS 
+```
+...............
+{"FileStatuses":{"FileStatus":[
+{"accessTime":0,"blockSize":0,"childrenNum":1,"fileId":16887,"group":"hdfs","length":0,"modificationTime":1549312341745,"owner":"hdfs","pathSuffix":"amshbase","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+{"accessTime":0,"blockSize":0,"childrenNum":2,"fileId":16392,"group":"hadoop","length":0,"modificationTime":1549369210165,"owner":"yarn","pathSuffix":"app-logs","permission":"777","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+{"accessTime":0,"blockSize":0,"childrenNum":4,"fileId":16569,"group":"hdfs","length":0,"modificationTime":1549825627288,"owner":"hdfs","pathSuffix":"apps","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+{"accessTime":0,"blockSize":0,"childrenNum":2,"fileId":16389,"group":"hadoop","length":0,"modificationTime":1549221557966,"owner":"yarn","pathSuffix":"ats","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+{"accessTime":0,"blockSize":0,"childrenNum":2,"fileId":30044,"group":"hdfs","length":0,"modificationTime":1549368398674,"owner":"hdfs","pathSuffix":"biginsights","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+{"accessTime":0,"blockSize":0,"childrenNum":1,"fileId":16399,"group":"hdfs","length":0,"modificationTime":1549221563793,"owner":"hdfs","pathSuffix":"hdp","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+..............
+```
+# Modify HDFS property
+Verify the value of *hadoop.proxyuser.knox.groups* property in HDFS panel. HDFS -> Advanced -> Custom core-site. The default value is *users*. Change it to * (all groups) or provide a list of groups separated by coma allowed to access HDFS thorugh Knox service. If not done or user requesting the access does not belong to group enlisted, the error is thrown like:
+```
+{"RemoteException":{"exception":"SecurityException","javaClassName":"java.lang.SecurityException","message":"Failed to obtain user group information: org.apache.hadoop.security.authorize.AuthorizationException: User: knox is not allowed to impersonate user1"}}
+```
+Restart all services impacted.
+# Configure Knox-WebHDFS
+Knox-WebHDFS service is enabled ot of the box. The only possible configuration is to restrict the access to the service. As a default, all users and hosts can access Knox-WebHDFS. "Knox-WebHDFS access" here means only not to be rejected by Knox itself. Beyond Knox, the service is still guarded by security means appropriate to the service reuqested. Knox is only the first line of defence.
