@@ -72,31 +72,6 @@ Replace JVM **--keystore** parameter with file path appropriate to your environm
 Test Knox again.
 > knoxcli.sh system-user-auth-test --cluster default<br>
 > knoxcli.sh user-auth-test --u user1 --cluster default 
-## LDAP search password encryption
-No one is happy seeing a password in plain text. The solution is to encrypt the password in keystore.<br>
-https://community.hortonworks.com/content/supportkb/151104/how-to-encrypt-the-ldap-password-in-a-knox-topolog.html<br>
-First thing to do is to import the password into Knox secure store. The password alias heare is *ldapbinddnpassword*
-> knoxcli.sh create-alias ldapbinddnpassword --cluster default  --value xxxxxxxx<br>
-```
-ldapbinddnpassword has been successfully created.
-
-```
-Verify that alias is enlisted in keystore.
-> knoxcli.sh list-alias --cluster default<br>
-```
-Listing aliases for: default
-ldapbinddnpassword
-encryptquerystring
-
-2 items.
-```
-In Knox configuration panel, replace plain password with the alias and restart Knox
-```XML
-<param>
-        <name>main.ldapRealm.contextFactory.systemPassword</name>
-        <value>${ALIAS=ldapbinddnpassword}</value>
-</param>
-```
 # Enable Knox AD membership.
 So far, only user authentication is enabled. Next step is to allow authorization, assign user to the groups. Before that, several additional information should be collected.
 
@@ -134,4 +109,33 @@ Save the configuration and restart Knox. Run the test (mark --g option).
 Password: 
 LDAP authentication successful!
 user1 is a member of: centosgroup
+```
+## LDAP search password encryption
+No one is happy seeing a password as plain text. The solution is to encrypt the password in keystore.<br>
+https://community.hortonworks.com/content/supportkb/151104/how-to-encrypt-the-ldap-password-in-a-knox-topolog.html<br>
+**Lesson learned**: Password encryption is not recognized by knoxli.sh command line. After that, any attempt to test the user authentication ends up with the error message as below. There is no way to bypass it. Nevertheless, user/password authentication in any Knox enabled services is working whatsoever.
+```
+Unable to set property 'contextFactory.systemPassword' with value [S{ALIAS=ldapbinddnpassword}] on object of type org.apache.hadoop.gateway.shirorealm.KnoxLdapRealm.  If 'S{ALIAS=ldapbinddnpassword}' is a reference to another (previously defined) object, prefix it with '$' to indicate that the referenced object should be used as the actual value.  For example, $S{ALIAS=ldapbinddnpassword}
+```
+The first thing to do is to import the password into Knox secure store. The password alias here is *ldapbinddnpassword*
+> knoxcli.sh create-alias ldapbinddnpassword --cluster default  --value xxxxxxxx<br>
+```
+ldapbinddnpassword has been successfully created.
+
+```
+Verify that alias is enlisted in keystore.
+> knoxcli.sh list-alias --cluster default<br>
+```
+Listing aliases for: default
+ldapbinddnpassword
+encryptquerystring
+
+2 items.
+```
+In Knox configuration panel, replace plain password with the alias and restart Knox
+```XML
+<param>
+        <name>main.ldapRealm.contextFactory.systemPassword</name>
+        <value>${ALIAS=ldapbinddnpassword}</value>
+</param>
 ```
