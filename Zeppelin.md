@@ -1,6 +1,7 @@
 # Zeppelin
-Zeppelin is web based tool allowing interactive data analysis. As a default, users and passwords are declared as plain text in *shiro.ini* configuration. Ambari console -> Zeppelin -> Configs -> Advanced zeppelin-shiro-ini
+Zeppelin is web-based tool allowing interactive data analysis. As a default, users and passwords are declared as plain text in *shiro.ini* configuration.
 # Prerequisites for non-secure AD/LDAP
+https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_zeppelin-component-guide/content/config-secure-prod-ad.html<br>
 Make sure that LDAP connection to AD is operating. <br>
 https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Knox#prerequisites-for-active-directoryldap-authentication<br>
 Collect all necessary data
@@ -14,7 +15,7 @@ Collect all necessary data
 | AD read-only bind account to scan users and groups container | activeDirectoryRealm.systemUsername | CN=hadoopsearch,CN=centos,DC=fyre,DC=net
 | AD read-only bind account password | activeDirectoryRealm.systemPassword | *****
 # Configure Zeppelin for AD authentication
-Prepare *shiro.ini* configuration data
+Prepare *shiro.ini* configuration data. The *shiro.ini* panel is accessible : Ambari console -> Zeppelin -> Configs -> Advanced zeppelin-shiro-ini
 ```
 # authentication settings
 activeDirectoryRealm = org.apache.zeppelin.realm.ActiveDirectoryGroupRealm 
@@ -35,5 +36,16 @@ securityManager.sessionManager.globalSessionTimeout = 86400000
 
 shiro.loginUrl = /api/login
 ```
-Remove the existing content of [users] and [main] section. Copy and paste settings into [main] section. Restart Knox.
+Remove the existing content of [users] and [main] section. Copy and paste settings into [main] section. <br>
+Make sure that in [url] section the following lines are uncommented and commented out:
+```
+#/** = anon
+/** = authc
+```
+Restart Knox.
+# Test 
+Logon to Zeppelin using AD credentials.
+# Troubleshooting
+Browse through Zeppelin log file is search for more detailed information.
+> cd /var/loh/zeppelin
 
