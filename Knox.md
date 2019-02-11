@@ -1,6 +1,10 @@
 # Knox and Active Directory
-This page describes how to enable Knox for Active Directory. As a default, Knox is enabled for OpenLDAP demo provided with HDP which is enough for demonstration but not recommended for production.
-#  Prerequisites
+This page describes how to enable Knox for Active Directory. As a default, Knox is enabled for OpenLDAP demo provided with HDP which is enough for demonstration but not recommended for production.<br>
+There are two types of authentication in Knox which excludes themselves. The default is AD/LDAP authentication based on Shiro framework and the second one is SPNEGO.<br>
+https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/configuring_authentication_knox.html<br>
+Shiro AD/LDAP requires user/password specification because while accessing the service, the client should firstly authenticated in Knox and secondly authenticate in service requested. SPNEGO provides SSO authentication mechanism, after passing the Knox gateway, the user credentials are automatically passed on to the service.<br>
+From a practical point of view, if Shiro AD/LDAP is active, the command line *curl* command should be accompanied by **-u user:password** parameter. Having SPNEGO enabled passwordless connection is possible with Kerberos ticket and *curl --negotiate -u :" parameters.
+#  Prerequisites for Active Directory/LDAP authentication.
 Make sure that Knox host can access AD directory LDAP/LDAPS tree. It is described here https://github.com/stanislawbartkowski/wikis/wiki/HDP-2.6.5-and-Active-Directory <br>
 In Active Directory, create or identify a separate container for Knox users. Also, create a separate user with search permission able to scan the content of the container.
 Make sure that the user can bind and read the container.
@@ -65,7 +69,7 @@ https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/set
 Import AD CA into JVM keystore. Important: this command should be executed on the host where Knox is installed, not the Ambari server host.
 > keytool -import -trustcacerts --file /root/ad.cert  -keystore /var/lib/knox/data-2.6.5.1050-37/security/keystores/gateway.jks<br>
 
-Replace JVM **--keystore** parameter with file path appropriate to your environment.<br> In Knox configuration panel replace *ldap* with *ldaps* and restart Knox servive.
+Replace JVM **--keystore** parameter with file path appropriate to your environment.<br> In Knox configuration panel replace *ldap* with *ldaps* and restart Knox service.
 ```
       <param name="main.ldapRealm.contextFactory.url"  value="ldaps://verse1.fyre.net"/>
 ```
@@ -73,7 +77,7 @@ Test Knox again.
 > knoxcli.sh system-user-auth-test --cluster default<br>
 > knoxcli.sh user-auth-test --u user1 --cluster default 
 # Enable Knox AD membership.
-So far, only user authentication is enabled. Next step is to allow authorization, assign user to the groups. Before that, several additional information should be collected.
+So far, only user authentication is enabled. Next step is to allow authorization, assign a user to the groups. Before that, several additional information should be collected.
 
 | Information | Knox configuration key | Example
 |---|--|--|
@@ -81,7 +85,7 @@ So far, only user authentication is enabled. Next step is to allow authorization
 | AD container for groups, could be the same or different as for users | main.ldapRealm.groupSearchBase | CN=centos,DC=fyre,DC=net
 | Pattern to extract user name from user DN | main.ldapRealm.memberAttributeValueTemplate | CN={0},CN=centos,DC=fyre,DC=net
 
-Prepare, copy and paste configuration parametr to enable group membership. The parameters should be added to `<provider>` definition in "Advanced topology" tab.
+Prepare, copy and paste configuration parameter to enable group membership. The parameters should be added to `<provider>` definition in "Advanced topology" tab.
 
 ```
 <param name ="main.ldapGroupContextFactory" value="org.apache.hadoop.gateway.shirorealm.KnoxLdapContextFactory" />
@@ -174,3 +178,79 @@ Example:
   </provider>
 ```
 Only users belonging to *dataadmin* or *datascience* groups can request the access to WebHDFS via Knox proxy. All other requestors are rejected at the gate.
+# SPNEGO authentication
+### Configure
+https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/setting_up_spnego_authentication.html<br>
+On Knox node, extract user principal from spnego Kerberos keytab.
+>klist -kt /etc/security/keytabs/spnego.service.keytab 
+```
+Keytab name: FILE:/etc/security/keytabs/spnego.service.keytab
+KVNO Timestamp           Principal
+---- ------------------- ------------------------------------------------------
+   0 04.02.2019 13:44:39 HTTP/a1.fyre.ibm.com@FYRE.NET
+   0 04.02.2019 13:44:39 HTTP/a1.fyre.ibm.com@FYRE.NET
+   0 04.02.2019 13:44:39 HTTP/a1.fyre.ibm.com@FYRE.NET
+   0 04.02.2019 13:44:39 HTTP/a1.fyre.ibm.com@FYRE.NET
+   0 04.02.2019 13:44:39 HTTP/a1.fyre.ibm.com@FYRE.NET
+```
+Prepare SPNEGO provider configuration. The value of *hadoop.auth.config.kerberos.principal* copy and paste the principal found in *spnego.service.keytab*
+```XML
+<provider>
+  <role>authentication</role>
+  <name>HadoopAuth</name>
+  <enabled>true</enabled>
+  <param>
+    <name>config.prefix</name>
+    <value>hadoop.auth.config</value>
+  </param>
+  <param>
+    <name>hadoop.auth.config.signature.secret</name>
+    <value>knox-signature-secret</value>
+  </param>
+  <param>
+    <name>hadoop.auth.config.type</name>
+    <value>kerberos</value>
+  </param>
+  <param>
+    <name>hadoop.auth.config.simple.anonymous.allowed</name>
+    <value>false</value>
+  </param>
+  <param>
+    <name>hadoop.auth.config.token.validity</name>
+    <value>1800</value>
+  </param>
+  <param>
+    <name>hadoop.auth.config.cookie.domain</name>
+    <value>novalocal</value>
+  </param>
+  <param>
+    <name>hadoop.auth.config.cookie.path</name>
+    <value>gateway/default</value>
+  </param>
+  <param>
+    <name>hadoop.auth.config.kerberos.principal</name>
+    <value>HTTP/a1.fyre.ibm.com@FYRE.NET</value>
+  </param>
+  <param>
+    <name>hadoop.auth.config.kerberos.keytab</name>
+    <value>/etc/security/keytabs/spnego.service.keytab</value>
+  </param>
+  <param>
+    <name>hadoop.auth.config.kerberos.name.rules</name>
+    <value>DEFAULT</value>
+  </param>
+</provider>
+```
+In Knox -> Config -> Advance topology, copy and paste provider configuration replacing existing ShiroProvider configuration. Restart Knox.
+###
+Assuming *user1* can access HDFS, run Knox->WebHDFS command.
+> kinit user1<br>
+> curl -ik --negotiate -u :  -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/?op=LISTSTATUS"
+```
+HTTP/1.1 401 Authentication required
+Date: Mon, 11 Feb 2019 16:12:08 GMT
+WWW-Authenticate: Negotiate
+............
+{"FileStatuses":{"FileStatus":[{"accessTime":0,"blockSize":0,"childrenNum":1,"fileId":16887,"group":"hdfs","length":0,"modificationTime":1549312341745,"owner":"hdfs","pathSuffix":"amshbase","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},{"accessTime":0,"blockSize":0,"childrenNum":2,"fileId":16392,"group":"hadoop","length":0,"modificationTime":1549369210165,"owner":"yarn","pathSuffix":"app-logs","permission":"777","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+.....
+```
