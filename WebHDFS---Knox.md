@@ -34,6 +34,9 @@ Without Knox enabled for SPNEGO, only basic user/password authentication is poss
 {"FileStatuses":{"FileStatus":[{"accessTime":0,"blockSize":0,"childrenNum":1,"fileId":16887,"group":"hdfs","length":0,"modificationTime":1549312341745,"owner":"hdfs","pathSuffix":"amshbase","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},{"accessTime":0,"blockSize":0,"childrenNum":2,"fileId":16392,"group":"hadoop","length":0,"modificationTime":1549369210165,"owner":"yarn","pathSuffix":"app-logs","permission":"777","replication":0,"storagePolicy":0,"type":"DIRECTORY"},{"accessTime":0,"blockSize":0,"childrenNum":4,"fileId":16569,"group":"hdfs","length":0,"modificationTime":1549825627288,"owner":"hdfs","pathSuffix":"apps","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
 ...........
 ```
+Assuming KnoxSSO (SPNEGO) is enabled, run equivalent command, the respond body should be the same.
+>kinit user1<br>
+>curl -ik --negotiate -u :  -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/?op=LISTSTATUS"
 ## Authorization test
 ### Test environment
 Assume we have the HDFS directory */apps/datalake*.
@@ -76,6 +79,11 @@ Location: https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/
 Connection: close
 Server: Jetty(9.2.15.v20160210)
 ```
+Assuming KNOX SPNEGO is enabled:
+> kinit user2<br>
+>  curl -ik --negotiate -u : -X PUT "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=CREATE&overwrite=true"<br>
+> curl -i -k --negotiate -u : -T data.txt -X PUT {copy and paste URL}
+
 ### *user3*, can read data but cannot delete or upload data
 > curl -ik -u user3  -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=OPEN"
 ```
@@ -102,6 +110,11 @@ HTTP/1.1 403 Forbidden
 ..............
 {"RemoteException":{"exception":"AccessControlException","javaClassName":"org.apache.hadoop.security.AccessControlException","message":"Permission denied: user=user3, access=WRITE, inode=\"/apps/datalake/data.txt\":user2:datascience:drwxr-x---"}}
 ```
+Assuming Knox SPNEGO is enabled
+> kinit user3<br>
+> curl -ik --negotiate -u :  -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=OPEN"<br>
+> curl -ik --negotiate -u :  -X GET {copy and parte URL}<br>
+> curl -ik --negotiate -u :  -X DELETE  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=DELETE"
 ### *user1*, access to */apps/datalake* forbidden
 > curl -ik -u user1  -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=OPEN"
 ```
@@ -110,3 +123,6 @@ HTTP/1.1 403 Forbidden
 ..............
 {"RemoteException":{"exception":"AccessControlException","javaClassName":"org.apache.hadoop.security.AccessControlException","message":"Permission denied: user=user1, access=EXECUTE, inode=\"/apps/datalake/data.txt\":user2:datascience:drwxr-x---"}}
 ```
+Assuming Knox SPNEGO is enabled
+> kinit user1<br>
+> curl -ik --negotiate -u :  -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=OPEN"
