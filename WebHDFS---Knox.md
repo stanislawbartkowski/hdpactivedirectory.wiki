@@ -23,40 +23,8 @@ Verify the value of *hadoop.proxyuser.knox.groups* property in HDFS panel. HDFS 
 ```
 Restart all services impacted.
 # Configure Knox-WebHDFS
-Knox-WebHDFS service is enabled out of the box. The only possible configuration is to restrict the access to the service. As a default, all users and hosts can access Knox-WebHDFS. "Knox-WebHDFS access" here means only not to be rejected by Knox itself. Beyond Knox, the service is still guarded by security means appropriate to the service reuqested. Knox is only the first line of defence.
-The access to Knox-WebHDFS can be restricted by modifying Authorization Provider section.<br>
-https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/setting_up_authorization_provider.html<br>
-As a default, the provider is defined as:
-```XML
-  <provider>
-    <role>authorization</role>
-    <name>AclsAuthz</name>
-    <enabled>true</enabled>
-  </provider>
-```
-Default configuration does not impose any restriction. To limit the access, a more specific parameter should be added.
-```XML
-   <param>
-       <name>$service_Name.acl</name>
-      <value>$cluster_users;$groups_field;IP_field</value>
-   </param>
-```
-For WebHDFS the *$service_Name.acl* should be *webhdfs.acl*. The *value* format is *user;group;hostname or IP*, it specifies the list of users, groups and/or hosts allowed to request WebHDFS service through Knox. It is only yes/no permission, Authorized or Not Authorized.
-Example:
-```XML
-  <provider>
-    <role>authorization</role>
-    <name>AclsAuthz</name>
-    <enabled>true</enabled>
-
-   <param>
-     <name>webhdfs.acl</name>
-     <value>*;dataadmin,datascience;*</value>
-   </param>
-
-  </provider>
-```
-Only users belonging to *dataadmin* or *datascience* groups can request the access to WebHDFS via Knox proxy. All other requestors are rejected at the gate.
+Knox-WebHDFS service is enabled out of the box. The only possible configuration is to restrict the access to the service. As a default, all users and hosts can access Knox-WebHDFS.<br>
+More details: https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Knox#secure-access-to-knox-services
 # Knox-WebHDFS test
 ## Basic test
 Without Knox enabled for SPNEGO, only basic user/password authentication is possible. Run the command:
