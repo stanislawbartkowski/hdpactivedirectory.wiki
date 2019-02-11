@@ -44,14 +44,14 @@ Make sure that in [url] section the following lines are uncommented and commente
 ```
 Restart Knox.
 # Test 
-Logon to Zeppelin using AD credentials.
+Log on into Zeppelin using AD credentials.
 # Troubleshooting
 Browse through Zeppelin log file is a search for more detailed information.
 > cd /var/log/zeppelin
 # Enable Zeppelin for secure AD connection
-Make sure that AD can be scanned using a secure port. Import AD CA certificate into JVM secure keystore.
+Make sure that AD can be scanned using a secure port. Import AD CA certificate into JVM secure keystore. It should be conducted on the host where Zeppelin is installed.<br>
 https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Knox#knox-and-secure-ldap-ad-connection<br>
-Modify LDAP URL address
+Modify LDAP URL string.
 ```
 activeDirectoryRealm.url = ldaps://verse1.fyre.net
 ```
