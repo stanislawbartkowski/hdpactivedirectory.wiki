@@ -57,3 +57,54 @@ Example:
   </provider>
 ```
 Only users belonging to *dataadmin* or *datascience* groups can request the access to WebHDFS via Knox proxy. All other requestors are rejected at the gate.
+# Knox-WebHDFS test
+## Basic test
+Without Knox enabled for SPNEGO, only basic user/password authentication is possible. Run the command:
+> curl -i -k  -vvv -u user1  -X GET "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/?op=LISTSTATUS"
+```
+............
+{"FileStatuses":{"FileStatus":[{"accessTime":0,"blockSize":0,"childrenNum":1,"fileId":16887,"group":"hdfs","length":0,"modificationTime":1549312341745,"owner":"hdfs","pathSuffix":"amshbase","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},{"accessTime":0,"blockSize":0,"childrenNum":2,"fileId":16392,"group":"hadoop","length":0,"modificationTime":1549369210165,"owner":"yarn","pathSuffix":"app-logs","permission":"777","replication":0,"storagePolicy":0,"type":"DIRECTORY"},{"accessTime":0,"blockSize":0,"childrenNum":4,"fileId":16569,"group":"hdfs","length":0,"modificationTime":1549825627288,"owner":"hdfs","pathSuffix":"apps","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+...........
+```
+## Authorization test
+### Test environment
+Assume we have the HDFS directory */apps/datalake*.
+```
+hdfs dfs -ls /apps
+Found 4 items
+drwxr-x---   - user2    datascience          0 2019-02-10 20:19 /apps/datalake
+...
+```
+Expected result:
+* *user2* is a data owner, can upload and delete data is */apps/datalake* directory
+* *user3* belongs to *datascience* group, can read data but is not allowed to make any modification in */apps/datalake*
+* *user1* does not belong to *datascience* group, is forbidden to access the directory.
+### user2 
+> echo "Hello, confidential data in datalake" >data.txt<br>
+> curl -ik -u user2  -X PUT "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=CREATE&overwrite=true"
+```
+Enter host password for user 'user2':
+HTTP/1.1 307 Temporary Redirect
+Date: Mon, 11 Feb 2019 12:44:32 GMT
+...............
+Location: https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/data/v1/webhdfs/v1/apps/datalake/data.txt?Content-Type: 
+application/octet-stream
+..........
+..........
+Server: Jetty(6.1.26.hwx)
+Content-Length: 0
+```
+> curl -i -k -u user2 -T data.txt -X PUT  {copy and paste output after 'Location:' from above command}
+```
+Enter host password for user 'user2':
+HTTP/1.1 100 Continue
+
+HTTP/1.1 201 Created
+Date: Mon, 11 Feb 2019 12:47:38 GMT
+Set-Cookie: JSESSIONID=13nsvnduhmht0s6ahjlhj1e6e;Path=/gateway/default;Secure;HttpOnly
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Set-Cookie: rememberMe=deleteMe; Path=/gateway/default; Max-Age=0; Expires=Sun, 10-Feb-2019 12:47:38 GMT
+Location: https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt
+Connection: close
+Server: Jetty(9.2.15.v20160210)
+```
