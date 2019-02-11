@@ -52,7 +52,7 @@ Browse through Zeppelin log file is a search for more detailed information.
 # Enable Zeppelin for secure AD connection
 Make sure that AD can be scanned using a secure port. Import AD CA certificate into JVM secure keystore. It should be conducted on the host where Zeppelin is installed.<br>
 https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Knox#knox-and-secure-ldap-ad-connection<br>
-Modify LDAP URL string.
+Modify LDAP URL string, the only difference is *ldaps* word.
 ```
 activeDirectoryRealm.url = ldaps://verse1.fyre.net
 ```
