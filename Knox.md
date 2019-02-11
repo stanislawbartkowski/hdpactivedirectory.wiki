@@ -18,7 +18,7 @@ Collect all necessary data:<br>
 | AD read only account able to scan the container | ain.ldapRealm.contextFactory.systemUsername | CN=hadoopsearch,CN=centos,DC=fyre,DC=net
 | Password | main.ldapRealm.contextFactory.systemPassword | ****
 | AD LDAP URL | main.ldapRealm.searchBase | ldap://verse1/fyre.net
-## Enable Knox for non-secure AD LDAP
+# Enable Knox for non-secure AD LDAP
 ### Configure
 https://cwiki.apache.org/confluence/display/KNOX/Using+Apache+Knox+with+ActiveDirectory<br>Let's start with "Sample 3". This configuration allows AD user in *CN=centos,DC=fyre,DC=net* container to authenticate using over npn-secure LDAP connection.
 Prepare *provider* configuration.
@@ -54,13 +54,13 @@ System LDAP Bind successful.
 Password: 
 LDAP authentication successful!
 ```
-## Troubleshooting
+### Troubleshooting
 Run knoxcli.sh command with --d parameters. It produces more versbose output.
 > knoxcli.sh system-user-auth-test --cluster default --d<br>
 
 Also, browse through Knox diagnostic log file.
 > ll -ltr  /var/log/knox/
-## Knox and secure LDAP AD connection
+# Knox and secure LDAP AD connection
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/setting_up_ldap_authentication.html<br>
 Import AD CA into JVM keystore. Important: this command should be executed on the host where Knox is installed, not the Ambari server host.
 > keytool -import -trustcacerts --file /root/ad.cert  -keystore /var/lib/knox/data-2.6.5.1050-37/security/keystores/gateway.jks<br>
@@ -110,7 +110,7 @@ Password:
 LDAP authentication successful!
 user1 is a member of: centosgroup
 ```
-## LDAP search password encryption
+# LDAP search password encryption
 No one is happy seeing a password as plain text. The solution is to encrypt the password in keystore.<br>
 https://community.hortonworks.com/content/supportkb/151104/how-to-encrypt-the-ldap-password-in-a-knox-topolog.html<br>
 **Lesson learned**: Password encryption is not recognized by knoxli.sh command line. After that, any attempt to test the user authentication ends up with the error message as below. There is no way to bypass it. Nevertheless, user/password authentication in any Knox enabled services is working whatsoever.
