@@ -111,5 +111,34 @@ Server: Jetty(9.2.15.v20160210)
 ### *user3*, can read data but cannot delete or upload data
 > curl -ik -u user3  -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=OPEN"
 ```
+Enter host password for user 'user3':
+HTTP/1.1 307 Temporary Redirect
+..........
+Location: https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/data/v1/webhdfs/v1/apps/datalake/data.txt?_=AAAACAAAABAAAAEAlM-dTOK8s_PjSijJik_GT0KCyDt5aJCC744pFEZ0ruFWcda0BAsIpDZhAoxyyZa2btb9DX3c1TNbmlyMLHmWxIddmubgyCh2MjjxZ2gWvRcPSvXzRsEJtXiAb
+..............
+```
+> curl -ik -u user3  -X GET { copy and paste URL content after *Location* field }
+```
+Enter host password for user 'user3':
+HTTP/1.1 200 OK
+...........
+Server: Jetty(9.2.15.v20160210)
 
+Hello, confidential data in datalake
+```
+Try to delete data
+> curl -ik -u user3  -X DELETE  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=DELETE"
+```
+Enter host password for user 'user3':
+HTTP/1.1 403 Forbidden
+..............
+{"RemoteException":{"exception":"AccessControlException","javaClassName":"org.apache.hadoop.security.AccessControlException","message":"Permission denied: user=user3, access=WRITE, inode=\"/apps/datalake/data.txt\":user2:datascience:drwxr-x---"}}
+```
+### *user1*, access to */apps/datalake* forbidden
+> curl -ik -u user1  -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=OPEN"
+```
+Enter host password for user 'user1':
+HTTP/1.1 403 Forbidden
+..............
+{"RemoteException":{"exception":"AccessControlException","javaClassName":"org.apache.hadoop.security.AccessControlException","message":"Permission denied: user=user1, access=EXECUTE, inode=\"/apps/datalake/data.txt\":user2:datascience:drwxr-x---"}}
 ```
