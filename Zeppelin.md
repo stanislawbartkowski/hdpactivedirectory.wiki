@@ -46,6 +46,13 @@ Restart Knox.
 # Test 
 Logon to Zeppelin using AD credentials.
 # Troubleshooting
-Browse through Zeppelin log file is search for more detailed information.
-> cd /var/loh/zeppelin
-
+Browse through Zeppelin log file is a search for more detailed information.
+> cd /var/log/zeppelin
+# Enable Zeppelin for secure AD connection
+Make sure that AD can be scanned using a secure port. Import AD CA certificate into JVM secure keystore.
+https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Knox#knox-and-secure-ldap-ad-connection<br>
+Modify LDAP URL address
+```
+activeDirectoryRealm.url = ldaps://verse1.fyre.net
+```
+Restart Zeppelin and test authentication again.
