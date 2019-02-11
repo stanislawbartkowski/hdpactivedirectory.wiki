@@ -79,7 +79,7 @@ Expected result:
 * *user2* is a data owner, can upload and delete data is */apps/datalake* directory
 * *user3* belongs to *datascience* group, can read data but is not allowed to make any modification in */apps/datalake*
 * *user1* does not belong to *datascience* group, is forbidden to access the directory.
-### user2, upload data to */apps/datalake*
+### *user2*, upload data to */apps/datalake*
 > echo "Hello, confidential data in datalake" >data.txt<br>
 > curl -ik -u user2  -X PUT "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=CREATE&overwrite=true"
 ```
