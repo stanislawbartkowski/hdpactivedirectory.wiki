@@ -79,7 +79,7 @@ Expected result:
 * *user2* is a data owner, can upload and delete data is */apps/datalake* directory
 * *user3* belongs to *datascience* group, can read data but is not allowed to make any modification in */apps/datalake*
 * *user1* does not belong to *datascience* group, is forbidden to access the directory.
-### user2 
+### user2, upload data to */apps/datalake*
 > echo "Hello, confidential data in datalake" >data.txt<br>
 > curl -ik -u user2  -X PUT "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=CREATE&overwrite=true"
 ```
@@ -107,4 +107,9 @@ Set-Cookie: rememberMe=deleteMe; Path=/gateway/default; Max-Age=0; Expires=Sun, 
 Location: https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt
 Connection: close
 Server: Jetty(9.2.15.v20160210)
+```
+### *user3*, can read data but cannot delete or upload data
+> curl -ik -u user3  -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=OPEN"
+```
+
 ```
