@@ -24,8 +24,8 @@ Verify the value of *hadoop.proxyuser.knox.groups* property in HDFS panel. HDFS 
 Restart all services impacted.
 # Configure Knox-WebHDFS
 Knox-WebHDFS service is enabled out of the box. The only possible configuration is to restrict the access to the service. As a default, all users and hosts can access Knox-WebHDFS. "Knox-WebHDFS access" here means only not to be rejected by Knox itself. Beyond Knox, the service is still guarded by security means appropriate to the service reuqested. Knox is only the first line of defence.
-The access to Knox-WebHDFS can be restricted by modifying Authorization Provider section.
-https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/setting_up_authorization_provider.html
+The access to Knox-WebHDFS can be restricted by modifying Authorization Provider section.<br>
+https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/setting_up_authorization_provider.html<br>
 As a default, the provider is defined as:
 ```XML
   <provider>
