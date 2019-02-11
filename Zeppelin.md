@@ -45,6 +45,7 @@ Make sure that in [url] section the following lines are uncommented and commente
 Restart Knox.
 # Test 
 Log on into Zeppelin using AD credentials.
+![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-11%2023-11-44.png)
 # Troubleshooting
 Browse through Zeppelin log file is a search for more detailed information.
 > cd /var/log/zeppelin
