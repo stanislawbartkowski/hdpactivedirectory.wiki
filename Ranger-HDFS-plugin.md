@@ -16,4 +16,6 @@ Verify in Ranger console that users and groups are at hand.
 Create a policy in Ranger and give the policy several minutes to set in.
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2017-20-20.png)
 Then repeat the test described here, it is expected to yield the same result.<br>
-https://github.com/stanislawbartkowski/wikis/wiki/HDP-2.6.5-and-Active-Directory#test2-authorization
+https://github.com/stanislawbartkowski/wikis/wiki/HDP-2.6.5-and-Active-Directory#test2-authorization<br>
+When the test is completed, verify the Ranger/Audit panel. all denied requests are reported there.
+![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2017-33-52.png)
