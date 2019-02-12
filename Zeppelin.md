@@ -70,6 +70,7 @@ org.apache.hadoop.security.alias.JavaKeyStoreProvider has been updated.
 ```
 > chown chown zeppelin:zeppelin /etc/zeppelin/conf/credentials.jceks<br>
 > chmod 400 /etc/zeppelin/conf/credentials.jceks<br>
+
 In *Advanced zeppelin-shiro-ini* panel, replace
 ```
 activeDirectoryRealm.systemPassword={plain text password}
