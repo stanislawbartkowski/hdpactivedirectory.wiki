@@ -13,13 +13,14 @@ Beeline version 1.2.1000.2.6.5.1050-37 by Apache Hive
 0: jdbc:hive2://a1.fyre.ibm.com:2181,aa1.fyre> 
 ```
 # Enable Hive Ranger Plugin and test
+### Test
 Prepare a simple test. 
 * *User2* belongs to *dataadmin* group and has granted all privileges in database *datalake*
 * *User3* is a member of *datascience* group and can access and read data in *datalake* but cannot modify anything. 
 * *User1* does not belong to any groups, thus should be denied any access try.
 Firstly create an adequate Ranger Policy.
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2020-02-52.png)
-As *user2*
+### As *user2*
 >kinit user2<br>
 >beeline -u .... <br>
 ```SQL
@@ -30,7 +31,7 @@ insert into test values(1);
 insert into test values(2);
 insert into test values(3);
 ```
-As *user3*
+### As *user3*
 > kinit user3<br>
 > beeline -u ... <br>
 ```SQL
@@ -43,11 +44,32 @@ select * from test;
 | 2       |
 | 3       |
 +---------+--+
+3 rows selected (0,2 seconds)
 select sum(x) from test;
 +------+--+
 | _c0  |
 +------+--+
 | 6    |
 +------+--+
-
-
+```
+Try to delete table.
+> drop table test;
+```
+Error: Error while compiling statement: FAILED: HiveAccessControlException Permission denied: user [user3] does not have [DROP] privilege on [datalake/test] (state=42000,code=40000)
+```
+Try to add data to table *test*
+> insert into test values(9);
+```
+Error: Error while compiling statement: FAILED: HiveAccessControlException Permission denied: user [user3] does not have [UPDATE] privilege on [datalake/test] (state=42000,code=40000)
+```
+### As *user1*
+> kinit user1;
+> bee -u ...
+> use datalake;
+```
+Error: Error while compiling statement: FAILED: HiveAccessControlException Permission denied: user [user1] does not have [USE] privilege on [datalake] (state=42000,code=40000)
+```
+> select * from datalake.test;
+```
+Error: Error while compiling statement: FAILED: HiveAccessControlException Permission denied: user [user1] does not have [SELECT] privilege on [datalake/test/*] (state=42000,code=40000)
+```
