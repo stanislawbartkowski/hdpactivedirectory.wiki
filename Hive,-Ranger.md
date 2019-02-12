@@ -13,6 +13,7 @@ Beeline version 1.2.1000.2.6.5.1050-37 by Apache Hive
 0: jdbc:hive2://a1.fyre.ibm.com:2181,aa1.fyre> 
 ```
 # Enable Hive Ranger Plugin and test
+https://hortonworks.com/blog/best-practices-for-hive-authorization-using-apache-ranger-in-hdp-2-2/<br>
 ### Test
 Prepare a simple test. 
 * *User2* belongs to *dataadmin* group and has granted all privileges in database *datalake*
