@@ -35,5 +35,32 @@ Fill in all information required.
 Switch on "Enable Group Sync" and "Enable Group Search First". <br>
 Fill in all information requested.
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2015-20-17.png)
-## 
-
+## Verify
+Check the content of */var/log/ranger/usersync/usersync.log* file. Look for information about groups and users identified.
+```
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - longUserName: CN=User3,CN=centos,DC=fyre,DC=net, userName: User3
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - longUserName: CN=User2,CN=centos,DC=fyre,DC=net, userName: User2
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - longUserName: CN=User1,CN=centos,DC=fyre,DC=net, userName: User1
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - No. of members in the group centosgroup = 3
+12 Feb 2019 14:41:17  INFO LdapPolicyMgrUserGroupBuilder [UnixUserSyncThread] - Using principal = rangerusersync/aa1.fyre.ibm.com@FYRE.NET and keytab = /etc/security/keytabs/rangerusersync.service.keytab
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - longUserName: CN=User3,CN=centos,DC=fyre,DC=net, userName: User3
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - No. of members in the group datascience = 1
+12 Feb 2019 14:41:17  INFO LdapPolicyMgrUserGroupBuilder [UnixUserSyncThread] - Using principal = rangerusersync/aa1.fyre.ibm.com@FYRE.NET and keytab = /etc/security/keytabs/rangerusersync.service.keytab
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - longUserName: CN=User2,CN=centos,DC=fyre,DC=net, userName: User2
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - No. of members in the group dataadmin = 1
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - LdapDeltaUserGroupBuilder.getGroups() completed with group count: 3
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - User search is enabled and hence computing user membership.
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - extendedUserSearchFilter = (&(objectclass=person)(|(uSNChanged>=0)(modifyTimestamp>=19700101010000Z)))
+12 Feb 2019 14:41:17  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - uSNChangedVal = 2548035and currentDeltaSyncTime = 2548035
+12 Feb 2019 14:41:18  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - Updating user count: 1, userName: user1
+12 Feb 2019 14:41:18  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - uSNChangedVal = 2548201and currentDeltaSyncTime = 2548201
+12 Feb 2019 14:41:18  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - Updating user count: 2, userName: user2
+12 Feb 2019 14:41:18  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - uSNChangedVal = 2548395and currentDeltaSyncTime = 2548395
+12 Feb 2019 14:41:18  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - Updating user count: 2, userName: sb
+12 Feb 2019 14:41:18  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - uSNChangedVal = 2564611and currentDeltaSyncTime = 2564611
+12 Feb 2019 14:41:18  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - Updating user count: 2, userName: hadoopsearch
+12 Feb 2019 14:41:18  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - uSNChangedVal = 2580283and currentDeltaSyncTime = 2580283
+12 Feb 2019 14:41:19  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - Updating user count: 3, userName: user3
+```
+Open Ranger admin panel, AD users and groups found should be reported there.
+![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/tree/master/img)
