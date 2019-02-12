@@ -61,6 +61,7 @@ Restart Zeppelin and test authentication again.
 No one likes password exhibited as plain text. The password can be secured in "hadoop credential" keystore.
 As root user, obtain *hdfs* Kerberos ticket.
 > kinit -kt /etc/security/keytabs/hdfs.headless.keytab {hdfs principal}<br>
+
 > hadoop credential create activeDirectoryRealm.systemPassword -provider jceks://file/etc/zeppelin/conf/credentials.jceks<br>
 ```
 Enter password: 
@@ -68,7 +69,7 @@ Enter password again:
 activeDirectoryRealm.systemPassword has been successfully created.
 org.apache.hadoop.security.alias.JavaKeyStoreProvider has been updated.
 ```
-> chown chown zeppelin:zeppelin /etc/zeppelin/conf/credentials.jceks<br>
+> chown zeppelin:zeppelin /etc/zeppelin/conf/credentials.jceks<br>
 > chmod 400 /etc/zeppelin/conf/credentials.jceks<br>
 
 In *Advanced zeppelin-shiro-ini* panel, replace
