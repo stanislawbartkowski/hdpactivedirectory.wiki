@@ -64,8 +64,8 @@ Try to add data to table *test*
 Error: Error while compiling statement: FAILED: HiveAccessControlException Permission denied: user [user3] does not have [UPDATE] privilege on [datalake/test] (state=42000,code=40000)
 ```
 ### As *user1*
-> kinit user1;
-> bee -u ...
+> kinit user1;<br>
+> bee -u ...<br>
 > use datalake;
 ```
 Error: Error while compiling statement: FAILED: HiveAccessControlException Permission denied: user [user1] does not have [USE] privilege on [datalake] (state=42000,code=40000)
