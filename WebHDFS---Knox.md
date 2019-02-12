@@ -47,7 +47,7 @@ drwxr-x---   - user2    datascience          0 2019-02-10 20:19 /apps/datalake
 ...
 ```
 Expected result:
-* *user2* is a data owner, can upload and delete data is */apps/datalake* directory
+* *user2* is a data owner, can upload and delete data in */apps/datalake* directory
 * *user3* belongs to *datascience* group, can read data but is not allowed to make any modification in */apps/datalake*
 * *user1* does not belong to *datascience* group, is forbidden to access the directory.
 ### *user2*, upload data to */apps/datalake*
