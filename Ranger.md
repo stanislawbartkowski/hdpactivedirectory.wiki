@@ -1,9 +1,9 @@
 # Ranger
 Ranger is a service which provides uniformed security management for Hadoop cluster. It is recommended to enable Ranger framework and to have a single security control center.
 Several lessons learned:
-* The minimal synchronization period for AD is 1 hour regardless of the value of*ranger.usersync.sleeptimeinmillisbetweensynccycle*. The only way to have AD synchronized with AD immediately is to restart Ranger service.
-* 
-
+* The minimal synchronization period for AD is 1 hour regardless of the value of*ranger.usersync.sleeptimeinmillisbetweensynccycle*. The only way to have Ranger synchronized with AD immediately is to restart Ranger service.
+* The effective group membership is the one reported by HDFS, *hdfs groups {username}*. If group membership in Ranger is not concerted with HDFS then Ranger group authorization is not effective. The user privileges are not inherited from groups.
+* "Enable Group Search First" switch means that AD users not belonging to AD groups are ignored.
 # Enable Ranger for Active Directory
 ## Prerequisites
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/configuring_ranger_authentication.html<br>
