@@ -1,5 +1,9 @@
 # Ranger
 Ranger is a service which provides uniformed security management for Hadoop cluster. It is recommended to enable Ranger framework and to have a single security control center.
+Several lessons learned:
+* The minimal synchronization period for AD is 1 hour regardless of the value of*ranger.usersync.sleeptimeinmillisbetweensynccycle*. The only way to have AD synchronized with AD immediately is to restart Ranger service.
+* 
+
 # Enable Ranger for Active Directory
 ## Prerequisites
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/configuring_ranger_authentication.html<br>
@@ -63,4 +67,5 @@ Check the content of */var/log/ranger/usersync/usersync.log* file. Look for info
 12 Feb 2019 14:41:19  INFO LdapDeltaUserGroupBuilder [UnixUserSyncThread] - Updating user count: 3, userName: user3
 ```
 Open Ranger admin panel, AD users and groups found should be reported there.
-![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/tree/master/img)
+
+![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2015-47-18.png)
