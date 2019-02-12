@@ -18,6 +18,7 @@ Prepare a simple test.
 * *User2* belongs to *dataadmin* group and has granted all privileges in database *datalake*
 * *User3* is a member of *datascience* group and can access and read data in *datalake* but cannot modify anything. 
 * *User1* does not belong to any groups, thus should be denied any access try.
+
 Firstly create an adequate Ranger Policy.
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2020-02-52.png)
 ### As *user2*
