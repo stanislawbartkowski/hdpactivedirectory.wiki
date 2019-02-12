@@ -12,3 +12,42 @@ Transaction isolation: TRANSACTION_REPEATABLE_READ
 Beeline version 1.2.1000.2.6.5.1050-37 by Apache Hive
 0: jdbc:hive2://a1.fyre.ibm.com:2181,aa1.fyre> 
 ```
+# Enable Hive Ranger Plugin and test
+Prepare a simple test. 
+* *User2* belongs to *dataadmin* group and has granted all privileges in database *datalake*
+* *User3* is a member of *datascience* group and can access and read data in *datalake* but cannot modify anything. 
+* *User1* does not belong to any groups, thus should be denied any access try.
+Firstly create an adequate Ranger Policy.
+![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2020-02-52.png)
+As *user2*
+>kinit user2<br>
+>beeline -u .... <br>
+```SQL
+create database datalake;
+use datalake;
+create table test (x int);
+insert into test values(1);
+insert into test values(2);
+insert into test values(3);
+```
+As *user3*
+> kinit user3<br>
+> beeline -u ... <br>
+```SQL
+use datalake;
+select * from test;
++---------+--+
+| test.x  |
++---------+--+
+| 1       |
+| 2       |
+| 3       |
++---------+--+
+select sum(x) from test;
++------+--+
+| _c0  |
++------+--+
+| 6    |
++------+--+
+
+
