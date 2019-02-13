@@ -111,13 +111,16 @@ Serial number: 28962d54
 
 In *Ambari->Zeppelin->Configs-> Advanced zeppelin-config* enter the following configuration parameters
 
-| Parameter | Value
+| Parameter | Value |
 | -- | -- |
-| zeppelin.ssl | true
-| zeppelin.ssl.key.manager.password | ****
-| zeppelin.ssl.keystore.password | ***
-| zeppelin.ssl.keystore.path |  /etc/zeppelin/conf/zeppelin-keystore.jks
-![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-13%2014-38-21.png)
+| zeppelin.ssl | true |
+| zeppelin.ssl.key.manager.password | **** |
+| zeppelin.ssl.keystore.password | *** |
+| zeppelin.ssl.keystore.path |  /etc/zeppelin/conf/zeppelin-keystore.jks |
+<br>
+
+![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-13%2014-38-21.png)<br>
+
 Restart Zepppelin. Open Zeppelin UI. Network traffic is encrypted now but the site is still reported as "non secure" because the server certificate is self-signed.
 
 
