@@ -28,7 +28,7 @@ Beeline version 1.2.1000.2.6.5.1050-37 by Apache Hive
 Although SparkSQL is running on the top fo Hive tables, the Hive Ranger policies do not impact SparkSQL because SparkSQL is a separate SQL engine and bypasses Hive. There is no dedicated Ranger plugin for SparkSQL and the protection should be orchestrated using other means.<br>
 https://hortonworks.com/blog/sparksql-ranger-llap-via-spark-thrift-server-bi-scenarios-provide-row-column-level-security-masking/ <br>
 # SparkSQL shell, Spark
-Spark SQL can be also launched directly without Thrift Server. Some time is needed until Spark is up and running.
+Spark SQL can be also launched directly without Thrift Server. There is a time penalty until Spark shell is up and ready.
 > export SPARK_MAJOR_VERSION=2<br>
 > kinit<br>
 > spark-sql --master yarn --num-executors 2 -S<br>
@@ -40,4 +40,24 @@ datalake
 default
 perfdb
 perfte
+```
+> pyspark
+```
+SPARK_MAJOR_VERSION is set to 2, using Spark2
+Python 2.7.5 (default, Oct 30 2018, 23:45:53) 
+[GCC 4.8.5 20150623 (Red Hat 4.8.5-36)] on linux2
+Type "help", "copyright", "credits" or "license" for more information.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /__ / .__/\_,_/_/ /_/\_\   version 2.3.0.2.6.5.1050-37
+      /_/
+
+Using Python version 2.7.5 (default, Oct 30 2018 23:45:53)
+SparkSession available as 'spark'.
+>>> spark
+<pyspark.sql.session.SparkSession object at 0x7f89c94c57d0>
 ```
