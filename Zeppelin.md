@@ -81,3 +81,44 @@ with
 activeDirectoryRealm.hadoopSecurityCredentialPath = jceks://file/etc/zeppelin/conf/credentials.jceks
 ```
 Restart Zeppelin and test again.
+# Enable SSL/TSL connection
+Secure Zeppelin UI connection using self-signed certificate and server certificate only.<br>
+Generate self signed sertificate.<br>
+> keytool -genkey -keyalg RSA -alias zeppelin -keystore zeppelin-keystore.jks -validity 365 -keysize 2048<br>
+Make sure that for CN field, a valid Zeppelin full hostname is entered.<br>
+Verify that keystore contains required certificate.
+> keytool -list -v -keystore zeppelin-keystore.jks
+```
+Enter keystore password:  
+Keystore type: jks
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+Alias name: zeppelin
+Creation date: 2019-02-13
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=a1.fyre.ibm.com, OU=Zeppelin, O=Zeppelin, L=Zeppelin, ST=Zeppelin, C=XX
+Issuer: CN=a1.fyre.ibm.com, OU=Zeppelin, O=Zeppelin, L=Zeppelin, ST=Zeppelin, C=XX
+Serial number: 28962d54
+.........
+```
+> mv zeppelin-keystore.jks /etc/zeppelin/conf/<br>
+> chmod 600 /etc/zeppelin/conf/zeppelin-keystore.jks<br>
+> chown zeppelin:zeppelin /etc/zeppelin/conf/zeppelin-keystore.jks<br>
+
+In *Ambari->Zeppelin->Configs-> Advanced zeppelin-config* enter the following configuration parameters
+
+| Parameter | Value
+| -- | -- |
+| zeppelin.ssl | true
+| zeppelin.ssl.key.manager.password | ****
+| zeppelin.ssl.keystore.password | ***
+| zeppelin.ssl.keystore.path |  /etc/zeppelin/conf/zeppelin-keystore.jks
+![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-13%2014-38-21.png)
+Restart Zepppelin. Open Zeppelin UI. Network traffic is encrypted now but the site is still reported as "non secure" because the server certificate is self-signed.
+
+
+
