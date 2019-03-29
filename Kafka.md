@@ -12,6 +12,7 @@ There are two ways to authenticate:
 * automatically, by exploiting *keytab* file.
 
 ## Kerberos ticket
+### Prepare
 Run *kinit* and make sure that Kerberos ticket is obtained. Here the user is *bench*.
 >klist<br>
 ```
@@ -24,6 +25,7 @@ Valid starting       Expires              Service principal
 ```
 As a default, all users are allowed to list only ATLAS_HOOK topic.
 In case of Kerberos ticket authentication, exist Kafka *jaas* file is used. *java.security.auth.login.config* parameter should point to valid file name.
+### Run *kafka-topics*
 > export KAFKA_OPTS=-Djava.security.auth.login.config=/etc/kafka/conf/kafka_client_jaas.conf<br>
 
 > /usr/hdp/current/kafka-broker/bin/kafka-topics.sh --zookeeper a1.fyre.ibm.com:2181,aa1.fyre.ibm.com:2181,hurds1.fyre.ibm.com:2181 --list
@@ -34,7 +36,7 @@ __consumer_offsets
 ambari_kafka_service_check
 test_topic
 ```
-Sample Java client.
+### Run Java client.
 > cd KafkaSample/sh<br>
 > vi kafka.properties<br>
 
@@ -55,5 +57,49 @@ Created, now pull the topic list
 Print list of topics received.
 Topic : ATLAS_HOOK PartitionInfo : [Partition(topic = ATLAS_HOOK, partition = 0, leader = 1001, replicas = [1001], isr = [1001], offlineReplicas = [])]
 ```
-There is a difference between *kafka-topics* output and Java client output. *kafka-topics* is reaching list of topics registered in *zookeeper*. Java client is accessing Kafka broker directly and according to defaukt ACL rules, only ATLAS_HOOK can be listed.
-* Kerberos keytab
+There is a difference between *kafka-topics* output and Java client output. *kafka-topics* is reaching list of topics registered in *zookeeper*. Java client is accessing Kafka broker directly and according to default ACL rules, only ATLAS_HOOK can be listed.
+## Kerberos keytab
+### Prepare
+Kerberos keytab authentication does not require previous *kinit*. Two things should be at hand before.
+* user *keytab*. Can be prepared in AD host by *ktpass* command line utility.
+* dedicated *jaas* config file.
+Sample *jaas* config file. 
+```
+KafkaClient {
+   com.sun.security.auth.module.Krb5LoginModule required
+   useKeyTab=true
+   keyTab="/home/bench/jaas/bench.keytab"
+   storeKey=true
+   useTicketCache=false
+   serviceName="kafka"
+   principal="bench@FYRE.NET";
+};
+Client {
+   com.sun.security.auth.module.Krb5LoginModule required
+   useKeyTab=true
+   keyTab="/home/bench/jaas/bench.keytab"
+   storeKey=true
+   useTicketCache=false
+   serviceName="zookeeper"
+   principal="bench@FYRE.NET";
+};
+```
+*Client* section is used by *kafka_topics* utility and allows access to Zookeeper. *KafkaClient* section allows Java client to get access to Kafka broker. *keyTab* parameter point to *keytab* and *principal* is expected user principal.<br>
+Before running the test, run *kdestroy* command to make sure that Kerberos ticket is not involved.
+> kdestroy<br>
+> klist<br>
+```
+klist: No credentials cache found (filename: /tmp/krb5cc_1603201293)
+```
+### Run *kafka_topics* command line
+> export KAFKA_OPTS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_jaas.conf <br>
+> /usr/hdp/current/kafka-broker/bin/kafka-topics.sh --zookeeper a1.fyre.ibm.com:2181,aa1.fyre.ibm.com:2181,hurds1.fyre.ibm.com:2181 --list
+### Run Java client
+> vi env.rc<br>
+```
+#KERBEROS=-Djava.security.auth.login.config=/etc/kafka/conf/kafka_client_jaas.conf
+KERBEROS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_jaas.conf 
+export JAVAOPTS="$KERBEROS -cp KafkaSample.jar:/usr/hdp/current/kafka-broker/libs/*  KafkaMain kafka.properties" 
+```
+> ./list.sh
+
