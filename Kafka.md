@@ -94,6 +94,9 @@ klist: No credentials cache found (filename: /tmp/krb5cc_1603201293)
 ### Run *kafka_topics* command line
 > export KAFKA_OPTS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_jaas.conf <br>
 > /usr/hdp/current/kafka-broker/bin/kafka-topics.sh --zookeeper a1.fyre.ibm.com:2181,aa1.fyre.ibm.com:2181,hurds1.fyre.ibm.com:2181 --list
+```
+Output as above
+```
 ### Run Java client
 > vi env.rc<br>
 ```
@@ -102,4 +105,6 @@ KERBEROS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_jaas.conf
 export JAVAOPTS="$KERBEROS -cp KafkaSample.jar:/usr/hdp/current/kafka-broker/libs/*  KafkaMain kafka.properties" 
 ```
 > ./list.sh
-
+```
+Output as above
+```
