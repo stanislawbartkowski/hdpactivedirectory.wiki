@@ -124,9 +124,56 @@ KafkaClient {
 ```
 ## Run command line publisher and subscriber
 Publisher:
-> export KAFKA_OPTS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_user_jaas.conf 
-> /usr/hdp/current/kafka-broker/bin/kafka-console-producer.sh -security-protocol PLAINTEXTSASL --broker-list a1.fyre.ibm.com:6667 --topic test_topic
-Subscriber from separate window:
-> export KAFKA_OPTS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_user_jaas.conf 
-> /usr/hdp/current/kafka-broker/bin/kafka-console-consumer.sh -security-protocol PLAINTEXTSASL --bootstrap-server a1.fyre.ibm.com:6667 --topic test_topic --from-beginning 
+> export KAFKA_OPTS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_user_jaas.conf<br>
+
+> /usr/hdp/current/kafka-broker/bin/kafka-console-producer.sh -security-protocol PLAINTEXTSASL --broker-list a1.fyre.ibm.com:6667 --topic test_topic<br>
+
+Subscriber from separate window:<br>
+> export KAFKA_OPTS=-Djava.security.auth.login.config=<br>
+
+> /usr/hdp/current/kafka-broker/bin/kafka-console-consumer.sh -security-protocol PLAINTEXTSASL --bootstrap-server a1.fyre.ibm.com:6667 --topic test_topic --from-beginning <br>
+
 Data entered in publisher windows should be outputed in subscriber screen.
+## Run Java Kafka client
+
+> cd KafkaSample/sh<br>
+> vi env.rc<br>
+```
+KERBEROS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_user_jaas.conf
+export JAVAOPTS="$KERBEROS -cp KafkaSample.jar:/usr/hdp/current/kafka-broker/libs/*  KafkaMain kafka.properties"
+```
+Run Java publisher:
+>./produce.sh
+```
+'m producing lines to topic test_topic unless stopped by CTRL/C ...
+Key:0
+Key:100
+Key:200
+Key:300
+Key:400
+Key:500
+Key:600
+Key:700
+Key:800
+Key:900
+Key:1000
+```
+From separate window, launch subscriber.
+> ./consume.sh
+```
+1412 Line number: 1412
+1413 Line number: 1413
+1414 Line number: 1414
+1415 Line number: 1415
+1416 Line number: 1416
+1417 Line number: 1417
+1418 Line number: 1418
+1419 Line number: 1419
+1420 Line number: 1420
+1421 Line number: 1421
+1422 Line number: 1422
+1423 Line number: 1423
+1424 Line number: 1424
+1425 Line number: 142
+```
+
