@@ -176,4 +176,11 @@ From separate window, launch subscriber.
 1424 Line number: 1424
 1425 Line number: 142
 ```
+# More granular Kafka access
+In a production environment, it is not recommended to run jobs as *kafka* superuser. A more granular and safe security policy should be implemented.<br>
+Assume that we want to split roles over *test_topic* Kafka topic.
+* *user1* can publish messages to *test_topic*
+* *user2* can only read messages
+* *user3* is forbidden to access the topic anyway
+
 
