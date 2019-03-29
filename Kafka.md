@@ -3,5 +3,55 @@ This page describes how to use HDP Kafka broker after AD/Kerberos enablement. Wh
 More details:<br>
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/configuring_kafka_for_kerberos_using_ambari.html<br>
 
+For Java testing, I'm using simple Java client. (https://github.com/stanislawbartkowski/KafkaSample)
 # Superuser
-As a default, the superuser is *kafka* and all administrative tasks should be done as *kafka* user.
+As a default, the superuser is *kafka* and all administrative tasks should be done as *kafka* user. 
+# Kerberos authentication
+There are two ways to authenticate:
+* using existing Kerberos ticker, should be preceded by *kinit* command.
+* automatically, by exploiting *keytab* file.
+
+## Kerberos ticket
+Run *kinit* and make sure that Kerberos ticket is obtained. Here the user is *bench*.
+>klist<br>
+```
+Ticket cache: FILE:/tmp/krb5cc_1603201293
+Default principal: bench@FYRE.NET
+
+Valid starting       Expires              Service principal
+29.03.2019 13:14:10  29.03.2019 21:06:28  krbtgt/FYRE.NET@FYRE.NET
+	renew until 05.04.2019 12:06:24
+```
+As a default, all users are allowed to list Kafka topics.<br>
+In case of Kerberos ticket authentication, exist Kafka *jaas* file is used. *java.security.auth.login.config* parameter should point to valid file name.
+> export KAFKA_OPTS=-Djava.security.auth.login.config=/etc/kafka/conf/kafka_client_jaas.conf<br>
+
+> /usr/hdp/current/kafka-broker/bin/kafka-topics.sh --zookeeper a1.fyre.ibm.com:2181,aa1.fyre.ibm.com:2181,hurds1.fyre.ibm.com:2181 --list
+```
+ATLAS_ENTITIES
+ATLAS_HOOK
+__consumer_offsets
+ambari_kafka_service_check
+test_topic
+```
+Sample Java client.
+> cd KafkaSample/sh<br>
+> vi kafka.properties<br>
+
+Make sure that following lines are uncommented.
+```
+security.protocol=SASL_PLAINTEXT
+sasl.kerberos.service.name=kafka
+```
+> vi env.rc
+```
+KERBEROS=-Djava.security.auth.login.config=/etc/kafka/conf/kafka_client_jaas.conf
+export JAVAOPTS="$KERBEROS -cp KafkaSample.jar:/usr/hdp/current/kafka-broker/libs/*  KafkaMain kafka.properties"
+```
+> ./list.sh
+```
+I'm creating KafkaConsumer.
+Created, now pull the topic list
+Print list of topics recevied.
+Topic : ATLAS_HOOK PartitionInfo : [Partition(topic = ATLAS_HOOK, partition = 0, leader = 1001, replicas = [1001], isr = [1001], offlineReplicas = [])]
+```
