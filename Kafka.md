@@ -177,10 +177,57 @@ From separate window, launch subscriber.
 1425 Line number: 142
 ```
 # More granular Kafka access
+## Test description
 In a production environment, it is not recommended to run jobs as *kafka* superuser. A more granular and safe security policy should be implemented.<br>
 Assume that we want to split roles over *test_topic* Kafka topic.
 * *dataadmin* group and *user2* can publish messages and manage *test_topic* topic
 * *datascience* group and *user3* can only read messages
 * *user1*, not belonging to neither *datascience* nor *dataadmin*, is forbidden to access the topic anyway
-
+## Prepare
+The Kafka ACL properties can be applied from command line, using *kafka-alc.sh* command. It is the hard way. But there is good news, the policy can be implemented in a more user friendly way by means of Ranger Kafka plugin.
+![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-03-29%2015-28-59.png)<br>
+Prepare convenient bash scripts.
+> vi kafkaproduce.sh
+```
+export KAFKA_OPTS=-Djava.security.auth.login.config=/etc/kafka/conf/kafka_client_jaas.conf
+exec /usr/hdp/current/kafka-broker/bin/kafka-console-producer.sh --security-protocol PLAINTEXTSASL --broker-list a1.fyre.ibm.com:6667,aa1.fyre.ibm.com:6667,hurds1.fyre.ibm.com:6667 --topic $@
+```
+> vi kafkaconsume.sh
+```
+export KAFKA_OPTS=-Djava.security.auth.login.config=/etc/kafka/conf/kafka_client_jaas.conf
+exec /usr/hdp/current/kafka-broker/bin/kafka-console-consumer.sh --security-protocol PLAINTEXTSASL --bootstrap-server a1.fyre.ibm.com:6667,aa1.fyre.ibm.com:6667,hurds1.fyre.ibm.com:6667 --from-beginning --topic $@
+```
+## Run the command line test
+Authenticate as *user2* user and start emitting messages:
+> kafkaproduce.sh test_topic
+```
+>first message
+>second message
+>I'm tired
+>
+```
+Authenticate as *user3* user and read messages:
+> kafkaconsume.sh test_topic
+```
+first message
+second message
+I'm tired
+```
+Authenticate as rouge *user1* user and try to intercept the messages:
+> kafkaconsume.sh test_topic
+```
+[2019-03-29 15:43:17,805] WARN [Consumer clientId=consumer-1, groupId=console-consumer-94896] Error while fetching metadata with correlation id 2 : {test_topic=TOPIC_AUTHORIZATION_FAILED} (org.apache.kafka.clients.NetworkClient)
+[2019-03-29 15:43:17,808] ERROR Unknown error when running consumer:  (kafka.tools.ConsoleConsumer$)
+org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [test_topic]
+[user1@varlet1 ~]$ 
+```
+Try to inject a false gospel into the topic:
+> kafkaproduce.sh test_topic
+```
+>fake news
+[2019-03-29 15:45:10,018] WARN [Producer clientId=console-producer] Error while fetching metadata with correlation id 3 : {test_topic=TOPIC_AUTHORIZATION_FAILED} (org.apache.kafka.clients.NetworkClient)
+[2019-03-29 15:45:10,019] ERROR Error when sending message to topic test_topic with key: null, value: 9 bytes with error: (org.apache.kafka.clients.producer.internals.ErrorLoggingCallback)
+org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [test_topic]
+>
+```
 
