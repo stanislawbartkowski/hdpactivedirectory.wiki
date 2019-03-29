@@ -253,7 +253,7 @@ Key:200
 Key:300
 Key:400
 ```
-Authenticate as *user3* user and consume messages
+Authenticate as *user3* user and absorb messages
 > ./consume.sh
 ```
 I'm consuming lines from topic test_topic unless stopped by CTRL/C ...
@@ -265,7 +265,7 @@ I'm consuming lines from topic test_topic unless stopped by CTRL/C ...
 1478 Line number: 1478
 1479 Line number: 1479
 ```
-As *user* try producing messages.
+As *user3* try producing messages.
 >./produce.sh
 ```
 I'm producing lines to topic test_topic unless stopped by CTRL/C ...
