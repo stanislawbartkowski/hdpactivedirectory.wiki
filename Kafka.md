@@ -240,4 +240,60 @@ Try to inject a false gospel into the topic:
 org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [test_topic]
 >
 ```
+## Run Java client test
+Authenticate as *user2* user and start producing messages.
+> cd KafkaSample/sh<br>
 
+> ./produce.sh<br>
+```
+I'm producing lines to topic test_topic unless stopped by CTRL/C ...
+Key:0
+Key:100
+Key:200
+Key:300
+Key:400
+```
+Authenticate as *user3* user and consume messages
+> ./consume.sh
+```
+I'm consuming lines from topic test_topic unless stopped by CTRL/C ...
+1473 Line number: 1473
+1474 Line number: 1474
+1475 Line number: 1475
+1476 Line number: 1476
+1477 Line number: 1477
+1478 Line number: 1478
+1479 Line number: 1479
+```
+As *user* try producing messages.
+>./produce.sh
+```
+I'm producing lines to topic test_topic unless stopped by CTRL/C ...
+Key:0
+Exception in thread "main" java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [test_topic]
+	at org.apache.kafka.clients.producer.internals.FutureRecordMetadata.valueOrError(FutureRecordMetadata.java:94)
+	at org.apache.kafka.clients.producer.internals.FutureRecordMetadata.get(FutureRecordMetadata.java:64)
+	at org.apache.kafka.clients.producer.internals.FutureRecordMetadata.get(FutureRecordMetadata.java:29)
+	at KafkaMain.produceLines(KafkaMain.java:58)
+	at KafkaMain.main(KafkaMain.java:103)
+Caused by: org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [test_topic]
+```
+As malicious *user1* try to read or write messages.
+>./produce.sh
+```
+I'm producing lines to topic test_topic unless stopped by CTRL/C ...
+Key:0
+Exception in thread "main" java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [test_topic]
+	at org.apache.kafka.clients.producer.KafkaProducer$FutureFailure.<init>(KafkaProducer.java:1124)
+	at org.apache.kafka.clients.producer.KafkaProducer.doSend(KafkaProducer.java:823)
+	at org.apache.kafka.clients.producer.KafkaProducer.send(KafkaProducer.java:760)
+	at org.apache.kafka.clients.producer.KafkaProducer.send(KafkaProducer.java:648)
+	at KafkaMain.produceLines(KafkaMain.java:58)
+	at KafkaMain.main(KafkaMain.java:103)
+Caused by: org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [test_topic]
+```
+> ./consume.sh
+```
+I'm consuming lines from topic test_topic unless stopped by CTRL/C ...
+Exception in thread "main" org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [test_topic]
+```
