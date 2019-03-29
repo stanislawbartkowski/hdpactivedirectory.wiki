@@ -3,12 +3,12 @@ This page describes how to use HDP Kafka broker after AD/Kerberos enablement. Wh
 More details:<br>
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/configuring_kafka_for_kerberos_using_ambari.html<br>
 
-For Java testing, I'm using simple Java client. (https://github.com/stanislawbartkowski/KafkaSample)
+For Java testing, I'm using a simple Java client. (https://github.com/stanislawbartkowski/KafkaSample)
 # Superuser
 As a default, the superuser is *kafka* and all administrative tasks should be done as *kafka* user. 
 # Kerberos authentication
 There are two ways to authenticate:
-* using existing Kerberos ticker, should be preceded by *kinit* command.
+* using an existing Kerberos ticket, should be preceded by *kinit* command.
 * automatically, by exploiting *keytab* file.
 
 ## Kerberos ticket
@@ -52,7 +52,7 @@ export JAVAOPTS="$KERBEROS -cp KafkaSample.jar:/usr/hdp/current/kafka-broker/lib
 ```
 I'm creating KafkaConsumer.
 Created, now pull the topic list
-Print list of topics recevied.
+Print list of topics received.
 Topic : ATLAS_HOOK PartitionInfo : [Partition(topic = ATLAS_HOOK, partition = 0, leader = 1001, replicas = [1001], isr = [1001], offlineReplicas = [])]
 ```
 * Kerberos keytab
