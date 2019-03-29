@@ -213,6 +213,16 @@ first message
 second message
 I'm tired
 ```
+As *user3* try to send messages into the topic:
+> kafkaproduce.sh test_topic
+```
+>security message
+>
+>[2019-03-29 15:47:54,298] ERROR Error when sending message to topic test_topic with key: null, value: 16 bytes with error: (org.apache.kafka.clients.producer.internals.ErrorLoggingCallback)
+org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [test_topic]
+[2019-03-29 15:47:54,301] ERROR Error when sending message to topic test_topic with key: null, value: 0 bytes with error: (org.apache.kafka.clients.producer.internals.ErrorLoggingCallback)
+org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [test_topic]
+```
 Authenticate as rouge *user1* user and try to intercept the messages:
 > kafkaconsume.sh test_topic
 ```
