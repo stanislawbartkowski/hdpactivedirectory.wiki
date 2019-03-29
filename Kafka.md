@@ -55,3 +55,4 @@ Created, now pull the topic list
 Print list of topics recevied.
 Topic : ATLAS_HOOK PartitionInfo : [Partition(topic = ATLAS_HOOK, partition = 0, leader = 1001, replicas = [1001], isr = [1001], offlineReplicas = [])]
 ```
+* Kerberos keytab
