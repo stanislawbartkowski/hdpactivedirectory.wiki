@@ -142,7 +142,7 @@ Data entered in publisher windows should be outputed in subscriber screen.
 KERBEROS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_user_jaas.conf
 export JAVAOPTS="$KERBEROS -cp KafkaSample.jar:/usr/hdp/current/kafka-broker/libs/*  KafkaMain kafka.properties"
 ```
-Run Java publisher:
+Run Java publisher.
 >./produce.sh
 ```
 'm producing lines to topic test_topic unless stopped by CTRL/C ...
