@@ -108,5 +108,9 @@ Output as before
 ```
 # Publish and subscribe as *kafka* user
 ## Prepare
-As a default, the superuser is *kafka* and all administrative tasks should be done as *kafka* user. During cluster Kerberization, only kafka service user and corresponding keytab are created.
+As a default, the Kafka superuser is *kafka* and all administrative tasks should be done as *kafka* user. During cluster Kerberization, only kafka service user and corresponding keytab are created.<br>
+In order to run Kafka jobs as *kafka* user, a separate *kafka* account should be manually created in AD and related keytab file exported.<br>
+Prepare *jaas* configuration file<br>
+
+
 
