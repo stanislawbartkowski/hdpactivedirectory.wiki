@@ -22,7 +22,7 @@ Valid starting       Expires              Service principal
 29.03.2019 13:14:10  29.03.2019 21:06:28  krbtgt/FYRE.NET@FYRE.NET
 	renew until 05.04.2019 12:06:24
 ```
-As a default, all users are allowed to list Kafka topics.<br>
+As a default, all users are allowed to list only ATLAS_HOOK topic.
 In case of Kerberos ticket authentication, exist Kafka *jaas* file is used. *java.security.auth.login.config* parameter should point to valid file name.
 > export KAFKA_OPTS=-Djava.security.auth.login.config=/etc/kafka/conf/kafka_client_jaas.conf<br>
 
@@ -55,4 +55,5 @@ Created, now pull the topic list
 Print list of topics received.
 Topic : ATLAS_HOOK PartitionInfo : [Partition(topic = ATLAS_HOOK, partition = 0, leader = 1001, replicas = [1001], isr = [1001], offlineReplicas = [])]
 ```
+There is a difference between *kafka-topics* output and Java client output. *kafka-topics* is reaching list of topics registered in *zookeeper*. Java client is accessing Kafka broker directly and according to defaukt ACL rules, only ATLAS_HOOK can be listed.
 * Kerberos keytab
