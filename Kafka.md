@@ -110,7 +110,23 @@ Output as before
 ## Prepare
 As a default, the Kafka superuser is *kafka* and all administrative tasks should be done as *kafka* user. During cluster Kerberization, only kafka service user and corresponding keytab are created.<br>
 In order to run Kafka jobs as *kafka* user, a separate *kafka* account should be manually created in AD and related keytab file exported.<br>
-Prepare *jaas* configuration file<br>
-
-
-
+Prepare *jaas* configuration file. *keyTab* parameter points to keytab and *principal* is expected *kafka* principal data.<br>
+```
+KafkaClient {
+   com.sun.security.auth.module.Krb5LoginModule required
+   useKeyTab=true
+   keyTab="/home/bench/jaas/kafka.keytab"
+   storeKey=true
+   useTicketCache=false
+   serviceName="kafka"
+   principal="kafka@FYRE.NET";
+};
+```
+## Run command line publisher and subscriber
+Publisher:
+> export KAFKA_OPTS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_user_jaas.conf 
+> /usr/hdp/current/kafka-broker/bin/kafka-console-producer.sh -security-protocol PLAINTEXTSASL --broker-list a1.fyre.ibm.com:6667 --topic test_topic
+Subscriber from separate window:
+> export KAFKA_OPTS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_user_jaas.conf 
+> /usr/hdp/current/kafka-broker/bin/kafka-console-consumer.sh -security-protocol PLAINTEXTSASL --bootstrap-server a1.fyre.ibm.com:6667 --topic test_topic --from-beginning 
+Data entered in publisher windows should be outputed in subscriber screen.
