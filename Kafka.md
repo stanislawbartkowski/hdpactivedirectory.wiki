@@ -4,8 +4,6 @@ More details:<br>
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/configuring_kafka_for_kerberos_using_ambari.html<br>
 
 For Java testing, I'm using a simple Java client. (https://github.com/stanislawbartkowski/KafkaSample)
-# Superuser
-As a default, the superuser is *kafka* and all administrative tasks should be done as *kafka* user. 
 # Kerberos authentication
 There are two ways to authenticate:
 * using an existing Kerberos ticket, should be preceded by *kinit* command.
@@ -95,7 +93,7 @@ klist: No credentials cache found (filename: /tmp/krb5cc_1603201293)
 > export KAFKA_OPTS=-Djava.security.auth.login.config=/home/bench/jaas/kafka_jaas.conf <br>
 > /usr/hdp/current/kafka-broker/bin/kafka-topics.sh --zookeeper a1.fyre.ibm.com:2181,aa1.fyre.ibm.com:2181,hurds1.fyre.ibm.com:2181 --list
 ```
-Output as above
+Output as before
 ```
 ### Run Java client
 > vi env.rc<br>
@@ -106,5 +104,9 @@ export JAVAOPTS="$KERBEROS -cp KafkaSample.jar:/usr/hdp/current/kafka-broker/lib
 ```
 > ./list.sh
 ```
-Output as above
+Output as before
 ```
+# Publish and subscribe as *kafka* user
+## Prepare
+As a default, the superuser is *kafka* and all administrative tasks should be done as *kafka* user. During cluster Kerberization, only kafka service user and corresponding keytab are created.
+
