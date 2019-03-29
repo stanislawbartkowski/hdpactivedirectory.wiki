@@ -181,6 +181,6 @@ In a production environment, it is not recommended to run jobs as *kafka* superu
 Assume that we want to split roles over *test_topic* Kafka topic.
 * *dataadmin* group and *user2* can publish messages and manage *test_topic* topic
 * *datascience* group and *user3* can only read messages
-* *user2*, not belonging to neither *datascience* nor *dataadmin*, is forbidden to access the topic anyway
+* *user1*, not belonging to neither *datascience* nor *dataadmin*, is forbidden to access the topic anyway
 
 
