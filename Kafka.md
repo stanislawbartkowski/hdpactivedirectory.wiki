@@ -297,3 +297,5 @@ Caused by: org.apache.kafka.common.errors.TopicAuthorizationException: Not autho
 I'm consuming lines from topic test_topic unless stopped by CTRL/C ...
 Exception in thread "main" org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [test_topic]
 ```
+# Run Spark Kafka Streaming test
+https://github.com/stanislawbartkowski/SampleSparkStreaming
