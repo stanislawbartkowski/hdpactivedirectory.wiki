@@ -87,8 +87,10 @@ Generate self signed sertificate.<br>
 > keytool -genkey -keyalg RSA -alias zeppelin -keystore zeppelin-keystore.jks -validity 365 -keysize 2048<br>
 <br>
 Make sure that for CN field, a valid Zeppelin full hostname is entered.<br>
-Verify that keystore contains required certificate.
+Verify that keystore contains required certificate.<br>
+
 > keytool -list -v -keystore zeppelin-keystore.jks
+
 ```
 Enter keystore password:  
 Keystore type: jks
@@ -122,7 +124,9 @@ In *Ambari->Zeppelin->Configs-> Advanced zeppelin-config* enter the following co
 
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-13%2014-38-21.png)<br>
 
-Restart Zepppelin. Open Zeppelin UI. Network traffic is encrypted now but the site is still reported as "non secure" because the server certificate is self-signed.
+Restart Zepppelin. <br>
+Open Zeppelin UI. <br>
+Network traffic is encrypted now but the site is still reported as "non secure" because the server certificate is self-signed.
 
 
 
