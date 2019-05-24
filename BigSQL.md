@@ -29,6 +29,7 @@ password required   pam_deny.so
 session  required   pam_limits.so
 session  required   pam_unix.so
 ```
+In the case of HA, the change should be done on both, primary and secondary, nodes.
 # Verify 
 Try to connect as AD user.
 > db2 connect to bigsql user user1
