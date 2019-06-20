@@ -193,7 +193,7 @@ KVNO Timestamp           Principal
    0 04.02.2019 13:44:39 HTTP/a1.fyre.ibm.com@FYRE.NET
    0 04.02.2019 13:44:39 HTTP/a1.fyre.ibm.com@FYRE.NET
 ```
-Prepare SPNEGO provider configuration. The value of *hadoop.auth.config.kerberos.principal* copy and paste the principal found in *spnego.service.keytab*
+Prepare SPNEGO provider configuration. As the value of *hadoop.auth.config.kerberos.principal*, copy and paste the principal found in *spnego.service.keytab*
 ```XML
 <provider>
   <role>authentication</role>
