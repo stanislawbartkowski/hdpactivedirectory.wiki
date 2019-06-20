@@ -241,7 +241,7 @@ Prepare SPNEGO provider configuration. As the value of *hadoop.auth.config.kerbe
   </param>
 </provider>
 ```
-In Knox -> Config -> Advance topology, copy and paste new provider configuration. Restart Knox.
+In Knox -> Config -> Advance topology, copy and paste the provider replacing existing ShiroProvider. Restart Knox.
 ###
 Assuming *user1* can access HDFS, run Knox->WebHDFS command.
 > kinit user1<br>
