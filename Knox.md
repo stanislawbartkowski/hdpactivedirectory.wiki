@@ -59,7 +59,7 @@ Password:
 LDAP authentication successful!
 ```
 ### Troubleshooting
-Run knoxcli.sh command with --d parameters. It produces more versbose output.
+Run knoxcli.sh command with --d parameters. It produces more verbose output.
 > knoxcli.sh system-user-auth-test --cluster default --d<br>
 
 Also, browse through Knox diagnostic log file.
