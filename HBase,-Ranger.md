@@ -7,7 +7,7 @@ As *hbase* user, create HBase namespace *datalake*
 > hbase shell<br>
 >> create_namespace 'datalake'<br>
 # Test description
-* *user2*/*dataadmin* - can create and load data into HBase table in *datalake* namespace
+* *user2*/*dataadmin* - can create and load data into HBase any table in *datalake* namespace
 * *user3*/*datascience* - is allowed only to read data in *datalake* namespace, cannot modify anything
 * *user1* - is denied any access to *datalake* namespace.
 # Create Ranger policy 
@@ -67,7 +67,7 @@ Try to create another table
 ERROR: org.apache.hadoop.hbase.security.AccessDeniedException: Insufficient permissions for user 'user3@FYRE.NET' (action=create)
 ```
 # As user1
-> hbase shell
+> hbase shell<br>
 > scan 'datalake:testdata'
 ```
 ROW                                       COLUMN+CELL                                                                                                             
