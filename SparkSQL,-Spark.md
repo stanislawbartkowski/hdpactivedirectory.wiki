@@ -25,7 +25,7 @@ Beeline version 1.2.1000.2.6.5.1050-37 by Apache Hive
 5 rows selected (0,129 seconds)
 ```
 ### Ranger
-Although SparkSQL is running on the top fo Hive tables, the Hive Ranger policies do not impact SparkSQL because SparkSQL is a separate SQL engine and bypasses Hive. There is no dedicated Ranger plugin for SparkSQL and the protection should be orchestrated using other means.<br>
+Although SparkSQL is running on the top of Hive tables, the Hive Ranger policies do not impact SparkSQL because SparkSQL is a separate SQL engine and bypasses Hive. There is no dedicated Ranger plugin for SparkSQL and the protection should be orchestrated using other means.<br>
 https://hortonworks.com/blog/sparksql-ranger-llap-via-spark-thrift-server-bi-scenarios-provide-row-column-level-security-masking/ <br>
 # SparkSQL shell, Spark
 Spark SQL can be also launched directly without Thrift Server. There is a time penalty until Spark shell is up and ready.
