@@ -11,3 +11,4 @@ As *hbase* user, create HBase namespace *datalake*
 * *user3*/*datascience* - is allowed only to read data in *datalake* namespace, cannot modify anything
 * *user1* - is denied any access to *datalake* namespace.
 # Create Ranger policy 
+!()[https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-06-20%2021-30-46.png]
