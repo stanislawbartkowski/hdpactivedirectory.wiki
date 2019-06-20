@@ -25,6 +25,21 @@ Restart all services impacted.
 # Configure Knox-WebHDFS
 Knox-WebHDFS service is enabled out of the box. The only possible configuration is to restrict the access to the service. As a default, all users and hosts can access Knox-WebHDFS.<br>
 More details: https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Knox#secure-access-to-knox-services
+# NameNode HA
+https://community.hortonworks.com/articles/86188/how-to-configure-a-knox-topology-for-namenode-ha.html
+<br>
+Add additional provider for WebHDFS HA
+```XML
+<provider>
+   <role>ha</role>
+   <name>HaProvider</name>
+   <enabled>true</enabled>
+   <param>
+      <name>WEBHDFS</name>
+      <value>maxFailoverAttempts=3;failoverSleep=1000;maxRetryAttempts=300;retrySleep=1000;enabled=true</value>
+   </param>
+</provider>
+```
 # Knox-WebHDFS test
 ## Basic test
 Without Knox enabled for SPNEGO, only basic user/password authentication is possible. Run the command:
