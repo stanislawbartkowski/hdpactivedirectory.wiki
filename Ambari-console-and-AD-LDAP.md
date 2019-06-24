@@ -122,3 +122,58 @@ Handling behavior for username collisions [convert/skip] for LDAP sync (skip):
 Force lower-case user names [true/false]:
 Results from LDAP are paginated when requested [true/false]:
 ```
+## Secure connection with AD
+
+### Prepare
+
+Firstly a secure LDAP connection with AD should be established. More details:
+https://github.com/stanislawbartkowski/wikis/wiki/HDP-2.6.5-3.1-and-Active-Directory#configure-secure-ldap-connection-between-ambari-host-and-active-directory
+
+### Collect all necessary information.
+
+The same as above with several additional points:
+
+| Prompt | Information | Example
+|----|----|----|
+|Primary URL Host | The fully qualified hostname for the LDAP server | verse1.fyre.net
+| Primary | The port for the LDAP server | 635 (non-secure port)
+| Path to TrustStore | Filename of the truststore where AD certificate has been imported | /etc/openldap/truststore.jks
+| Password for TrustStore | Password to open trustored | ****
+
+### Configure for secure LDAP
+Answer "true" for "Use SSL" and provide information related to trustore. <br>
+Sample session:
+```bash
+Using python  /usr/bin/python
+Enter Ambari Admin login: admin
+Enter Ambari Admin password: 
+
+Fetching LDAP configuration from DB.
+Primary LDAP Host (verse1.fyre.net): 
+Primary LDAP Port (389): 636
+Secondary LDAP Host <Optional>: 
+Secondary LDAP Port <Optional>: 
+Use SSL [true/false] (false): true
+Disable endpoint identification during SSL handshake [true/false] (False): 
+Do you want to provide custom TrustStore for Ambari [y/n] (y)?n
+The TrustStore is already configured: 
+  ssl.trustStore.type = jks
+  ssl.trustStore.path = /etc/openldap/truststore.jks
+  ssl.trustStore.password = secret
+Do you want to remove these properties [y/n] (y)? n
+User object class (user): 
+User ID attribute (sAMAccountName): 
+Group object class (group): 
+Group name attribute (cn): 
+Group member attribute (member): 
+Distinguished name attribute (distinguishedName): 
+Search Base (CN=centos,DC=fyre,DC=net): 
+Referral method [follow/ignore] (follow): 
+Bind anonymously [true/false] (false): 
+Bind DN (CN=hadoopsearch,CN=centos,DC=fyre,DC=net): 
+Enter Bind DN Password: 
+Confirm Bind DN Password: 
+Handling behavior for username collisions [convert/skip] for LDAP sync (skip): 
+Force lower-case user names [true/false]:
+Results from LDAP are paginated when requested [true/false]:
+```
