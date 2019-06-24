@@ -79,7 +79,7 @@ Collect all necessary information
 | Prompt | Information | Example
 |----|----|----|
 |Primary URL Host | The fully qualified hostname for the LDAP server | verse1.fyre.net
-| Primary | The port for the LDAP server | 389 (non-secure port)
+| Primary port | The port for the LDAP server | 389 (non-secure port)
 | User object class | The object class for users | user (default)
 | User name attribute | The attribute for username | sAMAccountName  (default)
 | Group object class | The object class for groups | group (default)
@@ -135,13 +135,12 @@ The same as above with several additional points:
 
 | Prompt | Information | Example
 |----|----|----|
-|Primary URL Host | The fully qualified hostname for the LDAP server | verse1.fyre.net
-| Primary | The port for the LDAP server | 635 (non-secure port)
+| Primary port | The secure port for the LDAP server | 635 (secure port)
 | Path to TrustStore | Filename of the truststore where AD certificate has been imported | /etc/openldap/truststore.jks
-| Password for TrustStore | Password to open trustored | ****
+| Password for TrustStore | Password to open trusttore | ****
 
 ### Configure for secure LDAP
-Answer "true" for "Use SSL" and provide information related to trustore. <br>
+Answer "true" for "Use SSL" and provide information related to truststore. <br>
 Sample session:
 ```bash
 Using python  /usr/bin/python
