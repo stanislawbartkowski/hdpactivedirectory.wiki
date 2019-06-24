@@ -64,6 +64,8 @@ Results from LDAP are paginated when requested [true/false]:
 ```
 # Group membership in OpenLDAP
 Unlike Linux, the group memebership for Ambari console is not resolved by comparing gid attribute. The users belonging to the group are searched in the *memberUid* attribute in the group object. If more then one user belongs to the group, the *memberUid* attribute in the group should be replicated.
+![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-06-24%2019-08-05.png)
+Two users, *user1* and *user2*, belong to *ldapusers* group. After synchronization the 
 
 
 
