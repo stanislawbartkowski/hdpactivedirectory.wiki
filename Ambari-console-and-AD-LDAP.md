@@ -176,3 +176,10 @@ Handling behavior for username collisions [convert/skip] for LDAP sync (skip):
 Force lower-case user names [true/false]:
 Results from LDAP are paginated when requested [true/false]:
 ```
+# Remove synchronized users
+Users can be removed by means of Ambari REST/API. Command:
+<br>
+> curl --insecure -u admin:$PASSWORD -H 'X-Requested-By: ambari' -X DELETE http://$AMBARI_HOST:8080/api/v1/users/$USER_NAME<br>
+<br>
+Example:<br>
+> curl --insecure -u admin:admin -H 'X-Requested-By: ambari' -X DELETE http://hurds1:8080/api/v1/users/sb
