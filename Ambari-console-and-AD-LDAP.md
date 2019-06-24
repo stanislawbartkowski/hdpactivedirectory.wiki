@@ -1,7 +1,7 @@
 # Introduction
 
 The Ambari console can be easily integrated with AD/LDAP, OpenLDAP or any other LDAP database. It is described in detail here:<br>
-https://docs.hortonworks.com/HDPDocuments/HDP3/HDP-3.1.0/ambari-authentication-ldap-ad/content/setting_up_ldap_user_authentication.html
+https://docs.hortonworks.com/HDPDocuments/HDP3/HDP-3.1.0/ambari-authentication-ldap-ad/content/setting_up_ldap_user_authentication.html<br>
 Below I describe several practical steps on how to accomplish it.
 
 # OpenLDAP
