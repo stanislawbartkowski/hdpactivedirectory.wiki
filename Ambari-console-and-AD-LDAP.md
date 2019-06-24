@@ -183,8 +183,41 @@ The user are synchronized on demand by running the command:
 More details: https://docs.hortonworks.com/HDPDocuments/HDP3/HDP-3.1.0/ambari-authentication-ldap-ad/content/authe_ldapad_synchronizing_ldap_users_and_groups.html<br>
 There is no single synchronization strategy.<br>
 If LDAP database is small and managed by Ambari administrator then *--all* strategy is enough.<br>
-In the case of an enterprise Active Directory or LDAP server, it is not recommended approach. Hundreds or thousands of users, the majority of them having nothing in common with Hadoop cluster, can be imported into Ambari console which is not appropriate. <br>One method is to create a separate container in AD/LDAP and use container DN as Search Base for synchronization and limiting the number of users eligible for synchronization.<br>
-Another method is to use *--users* or *--groups* parameter. For instance, create a separate group, *ambariusers* and use *--groups* option. Only users belonging to the *ambariusers* group would be imported.
+In the case of an enterprise Active Directory or LDAP server, it is not recommended approach. Hundreds, or thousands of users, the majority of them having nothing in common with Hadoop cluster, can be imported into Ambari console which is not appropriate. <br>One method is to create a separate container in AD/LDAP and use container DN as Search Base for synchronization and limiting the number of users eligible for synchronization.<br>
+Another method is to use *--users* or *--groups* parameter. For instance, create a separate group, *ambariusers* and use *--groups* option. Only users belonging to the *ambariusers* group would be imported.<br>
+Example:<br>
+> vi g.txt
+```
+dataadmin
+```
+> ambari-server sync-ldap --groups g.txt
+```
+Using python  /usr/bin/python
+Syncing with LDAP...
+Enter Ambari Admin login: admin
+Enter Ambari Admin password: 
+
+Fetching LDAP configuration from DB.
+Syncing specified users and groups...
+
+Completed LDAP Sync.
+Summary:
+  memberships:
+    removed = 0
+    created = 1
+  users:
+    skipped = 0
+    removed = 0
+    updated = 0
+    created = 1
+  groups:
+    updated = 0
+    removed = 0
+    created = 0
+
+Ambari Server 'sync-ldap' completed successfully.
+```
+Only group *datadmin* is touched and the only users belonging to this group are imported. All other users or users not belonging to any group are ignored.
 # Remove synchronized users
 Users can be removed by means of Ambari REST/API. Command:
 <br>
