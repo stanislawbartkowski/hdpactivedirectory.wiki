@@ -70,4 +70,55 @@ Two users, *user1* and *user2*, belong to *ldapusers* group. The equivalent Amba
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-06-24%2019-12-17.png)
 The *bench* user doesn't belong to any group.
 
+# Active Directory
 
+## Non-secure connection with AD
+
+Collect all necessary information
+
+| Prompt | Information | Example
+|----|----|----|
+|Primary URL Host | The fully qualified hostname for the LDAP server | verse1.fyre.net
+| Primary | The port for the LDAP server | 389 (non-secure port)
+| User object class | The object class for users | user (default)
+| User name attribute | The attribute for username | sAMAccountName  (default)
+| Group object class | The object class for groups | group (default)
+| Group name attribute | The attribute for group name | cn (default)
+| Group member attribute | The attribute in group object containing member objects | member (default)
+| Distinguished name attribute | The attribute for the distinguished name | distinguishedName (default)
+| Search Base | The root search base in the directory for both users and groups | CN=centos,DC=fyre,DC=net
+| Bind DN |  The Distinguished Name (“DN”) for the LDAP service account that can be used to search.| CN=hadoopsearch,CN=centos,DC=fyre,DC=net
+| Bind DN Password | The password of proxy user | ****
+
+## Configure Ambari server console for Active Directory
+> ambari-console setup-ldap<br>
+As "type of LDAP" choose AD. Provide prepared information when required and accept defaults otherwise.<br>
+Sample session:<br>
+```bash
+Currently 'no auth method' is configured, do you wish to use LDAP instead [y/n] (y)? y
+Enter Ambari Admin login: admin
+Enter Ambari Admin password: 
+
+Fetching LDAP configuration from DB. No configuration.
+Please select the type of LDAP you want to use [AD/IPA/Generic](Generic):AD
+Primary LDAP Host: verse1.fyre.net
+Primary LDAP Port: 389
+Secondary LDAP Host <Optional>: 
+Secondary LDAP Port <Optional>: 
+Use SSL [true/false] (false): 
+User object class (user): 
+User ID attribute (sAMAccountName): 
+Group object class (group): 
+Group name attribute (cn): 
+Group member attribute (member): 
+Distinguished name attribute (distinguishedName): 
+Search Base (dc=ambari,dc=apache,dc=org): CN=centos,DC=fyre,DC=net
+Referral method [follow/ignore] (follow): 
+Bind anonymously [true/false] (false): 
+Bind DN (cn=ldapbind,dc=ambari,dc=apache,dc=org): CN=hadoopsearch,CN=centos,DC=fyre,DC=net
+Enter Bind DN Password: 
+Confirm Bind DN Password: 
+Handling behavior for username collisions [convert/skip] for LDAP sync (skip): 
+Force lower-case user names [true/false]:
+Results from LDAP are paginated when requested [true/false]:
+```
