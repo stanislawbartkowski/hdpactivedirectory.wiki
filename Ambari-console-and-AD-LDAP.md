@@ -9,8 +9,59 @@ Below I describe several practical steps on how to accomplish it.
 How to prepare and set up a Docker version of OpenLDAP is described here:<br>
 https://github.com/stanislawbartkowski/wikis/wiki/Centos---Kerberos---LDAP#install-openldap-host-with-ldaps-enabled
 
+To scan objects in the LDAP database, it is a good practice to have read-only bind user and avoid using LDAP admin user for that purpose. 
+
 # Non-secure connection with OpenLDAP
 
-Collect all necessary information:
-| aaa |
-| :-: 
+Collect all necessary information
+
+| Prompt | Information | Example
+|----|----|----|
+|Primary URL Host | The fully qualified hostname for the LDAP server | ldap.sb.com
+| Primary | The port for the LDAP server | 389 (non-secure port)
+| User object class | The object class for users | posixAccount
+| User name attribute | The attribute for username | uid  (default)
+| Group object class | The object class for groups | posixGroup (default)
+| Group name attribute | The attribute for group name | cn (default)
+| Group member attribute | The attribute in group object containing member objects | memberUid (default)
+| Distinguished name attribute | The attribute for the distinguished name | dn (default)
+| Search Base | The root search base in the directory for both users and groups | dc=sb,dc=com
+| Bind DN |  The Distinguished Name (“DN”) for the LDAP service account that can be used to search.| cn=proxy,dc=sb,dc=com
+| Bind DN Password | The password of proxy user | ****
+
+# Configure Ambari server console for LDAP
+> ambari-console setup-ldap<br>
+
+As "type of LDAP you want to use" choose "Generic LDAP". As "Use SSL" choose "false". Provide information above or accept defaults otherwise.<br>
+Example session:
+```bash
+[root@mdp1 ~]# ambari-server setup-ldap
+Using python  /usr/bin/python
+Enter Ambari Admin login: admin
+Enter Ambari Admin password: 
+
+Fetching LDAP configuration from DB.
+Primary LDAP Host (ldap.sb.com): 
+Primary LDAP Port (636): 389
+Secondary LDAP Host <Optional>: 
+Secondary LDAP Port <Optional>: 
+Use SSL [true/false] (true): false
+User object class (posixAccount): 
+User ID attribute (uid): 
+Group object class (posixGroup): 
+Group name attribute (cn): 
+Group member attribute (memberUid): 
+Distinguished name attribute (dn): 
+Search Base (dc=sb,dc=com): 
+Referral method [follow/ignore] (follow): 
+Bind anonymously [true/false] (false): 
+Bind DN (cn=proxy,dc=sb,dc=com): 
+Enter Bind DN Password: 
+Confirm Bind DN Password: 
+Handling behavior for username collisions [convert/skip] for LDAP sync (skip): 
+Force lower-case user names [true/false]:
+Results from LDAP are paginated when requested [true/false]:
+```
+# Group membership in OpenLDAP
+Unlike 
+
