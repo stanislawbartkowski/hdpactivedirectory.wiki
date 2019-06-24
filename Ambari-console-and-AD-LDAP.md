@@ -4,14 +4,15 @@ The Ambari console can be easily integrated with AD/LDAP, OpenLDAP or any other 
 https://docs.hortonworks.com/HDPDocuments/HDP3/HDP-3.1.0/ambari-authentication-ldap-ad/content/setting_up_ldap_user_authentication.html
 Below I describe several practical steps on how to accomplish it.
 
-# Prepare LDAP server
+# OpenLDAP
+### Prepare LDAP server
 
 How to prepare and set up a Docker version of OpenLDAP is described here:<br>
 https://github.com/stanislawbartkowski/wikis/wiki/Centos---Kerberos---LDAP#install-openldap-host-with-ldaps-enabled
 
 To scan objects in the LDAP database, it is a good practice to have read-only bind user and avoid using LDAP admin user for that purpose. 
 
-# Non-secure connection with OpenLDAP
+## Non-secure connection with OpenLDAP
 
 Collect all necessary information
 
@@ -29,7 +30,7 @@ Collect all necessary information
 | Bind DN |  The Distinguished Name (“DN”) for the LDAP service account that can be used to search.| cn=proxy,dc=sb,dc=com
 | Bind DN Password | The password of proxy user | ****
 
-# Configure Ambari server console for LDAP
+## Configure Ambari server console for LDAP
 > ambari-console setup-ldap<br>
 
 As "type of LDAP you want to use" choose "Generic LDAP". As "Use SSL" choose "false". Provide information above or accept defaults otherwise.<br>
@@ -62,7 +63,7 @@ Handling behavior for username collisions [convert/skip] for LDAP sync (skip):
 Force lower-case user names [true/false]:
 Results from LDAP are paginated when requested [true/false]:
 ```
-# Group membership in OpenLDAP
+## Group membership in OpenLDAP
 Unlike Linux, the group memebership for Ambari console is not resolved by comparing gid attribute. The users belonging to the group are searched in the *memberUid* attribute in the group object. If more then one user belongs to the group, the *memberUid* attribute in the group should be replicated.
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-06-24%2019-08-05.png)
 Two users, *user1* and *user2*, belong to *ldapusers* group. The equivalent Ambari console view after synchronization.
