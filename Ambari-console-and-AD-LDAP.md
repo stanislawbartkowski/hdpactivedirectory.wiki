@@ -176,10 +176,20 @@ Handling behavior for username collisions [convert/skip] for LDAP sync (skip):
 Force lower-case user names [true/false]:
 Results from LDAP are paginated when requested [true/false]:
 ```
+# Synchronize Ambari console and LDAP
+The user are synchronized on demand by running the command:
+> ambari-server sync-ldap /parameters/<br>
+
+More details: https://docs.hortonworks.com/HDPDocuments/HDP3/HDP-3.1.0/ambari-authentication-ldap-ad/content/authe_ldapad_synchronizing_ldap_users_and_groups.html<br>
+There is no single synchronization strategy.<br>
+If LDAP database is small and managed by Ambari administrator then *--all* strategy is enough.<br>
+In the case of an enterprise Active Directory or LDAP server, it is not recommended approach. Hundreds or thousands of users, the majority of them having nothing in common with Hadoop cluster, can be imported into Ambari console which is not appropriate. <br>One method is to create a separate container in AD/LDAP and use container DN as Search Base for synchronization and limiting the number of users eligible for synchronization.<br>
+Another method is to use *--users* or *--groups* parameter. For instance, create a separate group, *ambariusers* and use *--groups* option. Only users belonging to the *ambariusers* group would be imported.
 # Remove synchronized users
 Users can be removed by means of Ambari REST/API. Command:
 <br>
-> curl --insecure -u admin:$PASSWORD -H 'X-Requested-By: ambari' -X DELETE http://$AMBARI_HOST:8080/api/v1/users/$USER_NAME<br>
+>curl --insecure -u admin:$PASSWORD -H 'X-Requested-By: ambari' -X DELETE http://$AMBARI_HOST:8080/api/v1/users/$USER_NAME<br>
 <br>
 Example:<br>
-> curl --insecure -u admin:admin -H 'X-Requested-By: ambari' -X DELETE http://hurds1:8080/api/v1/users/sb
+
+>curl --insecure -u admin:admin -H 'X-Requested-By: ambari' -X DELETE http://hurds1:8080/api/v1/users/sb
