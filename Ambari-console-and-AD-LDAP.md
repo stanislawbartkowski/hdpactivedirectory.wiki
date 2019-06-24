@@ -67,6 +67,6 @@ Unlike Linux, the group memebership for Ambari console is not resolved by compar
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-06-24%2019-08-05.png)
 Two users, *user1* and *user2*, belong to *ldapusers* group. The equivalent Ambari console view after synchronization.
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-06-24%2019-12-17.png)
-The *bench* user do not belong to any group.
+The *bench* user doesn't belong to any group.
 
 
