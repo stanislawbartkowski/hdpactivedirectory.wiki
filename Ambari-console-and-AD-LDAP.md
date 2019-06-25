@@ -226,3 +226,10 @@ Users can be removed by means of Ambari REST/API. Command:
 Example:<br>
 
 >curl --insecure -u admin:admin -H 'X-Requested-By: ambari' -X DELETE http://hurds1:8080/api/v1/users/sb
+
+# Troubleshooting
+```
+Syncing specified users and groups.ERROR: Exiting with exit code 1. 
+REASON: Sync event creation failed. Error details: hostname '127.0.0.1' doesn't match either of
+```
+https://community.hortonworks.com/questions/119756/ambari-server-sync-ldap-no-longer-working.html
