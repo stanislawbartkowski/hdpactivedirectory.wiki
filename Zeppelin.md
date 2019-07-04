@@ -113,7 +113,7 @@ Serial number: 28962d54
 > chmod 600 /etc/zeppelin/conf/zeppelin-keystore.jks<br>
 > chown zeppelin:zeppelin /etc/zeppelin/conf/zeppelin-keystore.jks<br>
 
-In *Ambari->Zeppelin->Configs-> Advanced zeppelin-config* enter the following configuration parameters
+In *Ambari->Zeppelin->Configs-> Advanced zeppelin-site* enter the following configuration parameters
 
 | Parameter | Value |
 | -- | -- |
