@@ -1,5 +1,6 @@
 # Zeppelin
 Zeppelin is web-based tool allowing interactive data analysis. As a default, users and passwords are declared as plain text in *shiro.ini* configuration.
+
 # Prerequisites for non-secure AD/LDAP
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_zeppelin-component-guide/content/config-secure-prod-ad.html<br>
 Make sure that LDAP connection to AD is operating. <br>
@@ -15,7 +16,7 @@ Collect all necessary data
 | AD read-only bind account to scan users and groups container | activeDirectoryRealm.systemUsername | CN=hadoopsearch,CN=centos,DC=fyre,DC=net
 | AD read-only bind account password | activeDirectoryRealm.systemPassword | *****
 # Configure Zeppelin for AD authentication
-Prepare *shiro.ini* configuration data. The *shiro.ini* panel is accessible : Ambari console -> Zeppelin -> Configs -> Advanced zeppelin-shiro-ini
+Prepare *shiro.ini* configuration data. Path to *shiro.ini* panel : Ambari console -> Zeppelin -> Configs -> Advanced zeppelin-shiro-ini
 ```
 # authentication settings
 activeDirectoryRealm = org.apache.zeppelin.realm.ActiveDirectoryGroupRealm 
@@ -42,7 +43,7 @@ Make sure that in [url] section the following lines are uncommented and commente
 #/** = anon
 /** = authc
 ```
-Restart Knox.
+Restart Zeppelin.
 # Test 
 Log on into Zeppelin using AD credentials.
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-11%2023-11-44.png)
