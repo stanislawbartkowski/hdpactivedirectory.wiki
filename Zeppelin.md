@@ -58,7 +58,7 @@ Modify LDAP URL string, the only difference is *ldaps* word.
 activeDirectoryRealm.url = ldaps://verse1.fyre.net
 ```
 Restart Zeppelin and test authentication again.
-# Secure AD password
+# Secure bind user AD password
 No one likes password exhibited as plain text. The password can be secured in "hadoop credential" keystore.
 As root user, obtain *hdfs* Kerberos ticket.
 > kinit -kt /etc/security/keytabs/hdfs.headless.keytab {hdfs principal}<br>
