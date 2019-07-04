@@ -126,7 +126,7 @@ In *Ambari->Zeppelin->Configs-> Advanced zeppelin-site* enter the following conf
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-13%2014-38-21.png)<br>
 
 Restart Zepppelin. <br>
-Open Zeppelin UI. <br>
+Open Zeppelin UI using a secure connection, for instance: https://a1.fyre.ibm.com:9995 <br>
 Network traffic is encrypted now but the site is still reported as "non secure" because the server certificate is self-signed.
 
 
