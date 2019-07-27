@@ -4,7 +4,7 @@ On this page is described how to enable and verify the WebHDFS service availabil
 The first thing to do is to verify that WebHDFS is active and responding while accessed directly.<br> 
 Identify the hostname of NameNode and make sure that WebHDFS is enabled. Assume that hostname is *a1.fyre.ibm.com*. Usually, this test should be conducted from one of the hosts participating in the cluster or on edge node.<br>
 Make sure that Kerberos ticket is obtained or run *kinit* command. The response body should return the content of HDFS root directory in JSON format.
-> curl -i -k --negotiate -u :  -X GET http://\<NN-hostname\>:50070/webhdfs/v1/?op=LISTSTATUS 
+> curl -i -k --negotiate -u :  -X GET http://\<NNhostname\>:50070/webhdfs/v1/?op=LISTSTATUS 
 ```
 ...............
 {"FileStatuses":{"FileStatus":[
