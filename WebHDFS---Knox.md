@@ -96,7 +96,7 @@ Server: Jetty(9.2.15.v20160210)
 ```
 Assuming KNOX SPNEGO is enabled:
 > kinit user2<br>
->  curl -ik --negotiate -u : -X PUT "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=CREATE&overwrite=true"<br>
+>  curl -ik --negotiate -u : -X PUT "https://\<NameNode host\>.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=CREATE&overwrite=true"<br>
 > curl -i -k --negotiate -u : -T data.txt -X PUT {copy and paste URL}
 
 ### *user3*, can read data but cannot delete or upload data
@@ -129,7 +129,7 @@ Assuming Knox SPNEGO is enabled
 > kinit user3<br>
 > curl -ik --negotiate -u :  -X GET  "https://\<NameNode host\>.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=OPEN"<br>
 > curl -ik --negotiate -u :  -X GET {copy and parte URL}<br>
-> curl -ik --negotiate -u :  -X DELETE  "https://a1.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=DELETE"
+> curl -ik --negotiate -u :  -X DELETE  "https://\<NameNode host\>.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=DELETE"
 ### *user1*, access to */apps/datalake* forbidden
 > curl -ik -u user1  -X GET  "https://\<NameNode host\>.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=OPEN"
 ```
