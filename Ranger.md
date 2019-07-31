@@ -14,17 +14,17 @@ On Ranger host, verify that */etc/ranger-usersync/2.6.5.1050-37/0/.ugsync.jceks.
 
 Collect data
 
-| Configuration label | Description | AD Example<br>OpenLDAP Example | OpenLDAP Example
+| Configuration label | Description | AD Example<br>OpenLDAP Example 
 | -- | -- | -- | -- |
-| LDAP/AD URL | AD/LDAP URL |  ldap://verse1.fyre.net<br> | ldap://ldap.sb.com:389
-| Bind User | DN of AD read-only user able to scan to AD directory tree.| CN=hadoopsearch,CN=centos,DC=fyre,DC=net | cn=proxy,dc=sb,dc=com 
-| Bind User Password | Password | **** | *****
-| Username Attribute | AD/LDAP name attribute | sAMAccountName | uid
-| User Object Class | AD/LDAP user object class | person | posixAccount
-| User Search Base | Container for users, allows to limit the range of users searched | CN=centos,DC=fyre,DC=net | dc=sb,dc=com
-| Group Member Attribute | AD/LDAP member attribute, attribute contains a list of users belonging to the group | member | memberUid
-| Group Object Class | AD/LDAP group object class | group | posixGroup
-| Group Search Base | AD container for groups | CN=centos,DC=fyre,DC=net | dc=sb,dc=com
+| LDAP/AD URL | AD/LDAP URL |  ldap://verse1.fyre.net<br>ldap://ldap.sb.com:389 
+| Bind User | DN of AD read-only user able to scan to AD directory tree.| CN=hadoopsearch,CN=centos,DC=fyre,DC=net<br>cn=proxy,dc=sb,dc=com  
+| Bind User Password | Password | **** 
+| Username Attribute | AD/LDAP name attribute | sAMAccountName<br>uid
+| User Object Class | AD/LDAP user object class | person <br>posixAccount
+| User Search Base | Container for users, allows to limit the range of users searched | CN=centos,DC=fyre,DC=net <br> dc=sb,dc=com
+| Group Member Attribute | AD/LDAP member attribute, attribute contains a list of users belonging to the group | member <br> memberUid
+| Group Object Class | AD/LDAP group object class | group <br> posixGroup
+| Group Search Base | AD container for groups | CN=centos,DC=fyre,DC=net <br> dc=sb,dc=com
 ## Configure Ranger for AD
 ### Ranger->Configs->Ranger User Info->Common Configs
 Switch on "Enable User Sync"<br>
