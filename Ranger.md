@@ -15,7 +15,7 @@ On Ranger host, verify that */etc/ranger-usersync/2.6.5.1050-37/0/.ugsync.jceks.
 Collect data
 
 | Configuration label | Description | AD Example | OpenLDAP Example
-| -- | -- | -- |
+| -- | -- | -- | -- |
 | LDAP/AD URL | AD/LDAP URL |  ldap://verse1.fyre.net | ldap.sb.com
 | Bind User | DN of AD read-only user able to scan to AD directory tree.| CN=hadoopsearch,CN=centos,DC=fyre,DC=net
 | Bind User Password | Password | ****
