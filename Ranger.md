@@ -15,16 +15,17 @@ On Ranger host, verify that */etc/ranger-usersync/2.6.5.1050-37/0/.ugsync.jceks.
 Collect data
 
 | Configuration label | Description | AD Example<br>OpenLDAP Example 
-| -- | -- | -- | -- |
-| LDAP/AD URL | AD/LDAP URL |  ldap://verse1.fyre.net<br>ldap://ldap.sb.com:389 
+| -- | -- | -- | 
+| LDAP/AD URL | AD/LDAP URL |  ldap://verse1.fyre.net<br><br>ldap://ldap.sb.com:389 
 | Bind User | DN of AD read-only user able to scan to AD directory tree.| CN=hadoopsearch,CN=centos,DC=fyre,DC=net<br>cn=proxy,dc=sb,dc=com  
 | Bind User Password | Password | **** 
-| Username Attribute | AD/LDAP name attribute | sAMAccountName<br>uid
-| User Object Class | AD/LDAP user object class | person <br>posixAccount
-| User Search Base | Container for users, allows to limit the range of users searched | CN=centos,DC=fyre,DC=net <br> dc=sb,dc=com
-| Group Member Attribute | AD/LDAP member attribute, attribute contains a list of users belonging to the group | member <br> memberUid
-| Group Object Class | AD/LDAP group object class | group <br> posixGroup
-| Group Search Base | AD container for groups | CN=centos,DC=fyre,DC=net <br> dc=sb,dc=com
+| Username Attribute | AD/LDAP name attribute | sAMAccountName<br><br>uid
+| User Object Class | AD/LDAP user object class | person <br><br>posixAccount
+| User Search Base | Container for users, allows to limit the range of users searched | CN=centos,DC=fyre,DC=net <br><br> dc=sb,dc=com
+| Group Member Attribute | AD/LDAP member attribute, attribute contains a list of users belonging to the group | member <br><br> memberUid
+| Group Name  Attribute | AD/LDAP name attribute | sAMAccountName<br><br>cn
+| Group Object Class | AD/LDAP group object class | group <br><br> posixGroup
+| Group Search Base | AD container for groups | CN=centos,DC=fyre,DC=net <br><br> dc=sb,dc=com
 ## Configure Ranger for AD
 ### Ranger->Configs->Ranger User Info->Common Configs
 Switch on "Enable User Sync"<br>
