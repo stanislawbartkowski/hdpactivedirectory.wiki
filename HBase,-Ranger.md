@@ -1,6 +1,6 @@
 # HBase
-Make sure that AD test users are prepared according to https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/README.md#ad-users-and-groups-used-for-testing.
-Enable Ranger plugin for HBase.
+Make sure that AD test users are prepared according to https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/README.md#ad-users-and-groups-used-for-testing.<br>
+Enable Ranger plugin for HBase.<br>
 As *hbase* user, create HBase namespace *datalake*
 > su - hbase<br>
 > kinit<br>
