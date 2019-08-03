@@ -138,4 +138,33 @@ Stop or restart<br>
 The code samples below assume that HBase REST API server node is *hurds1.fyre.ibm.com* and the server is listening on port *9090*. Replace with the values corresponding to your environment.<br>
 ## Test as *user1*
 *User1* is a malicious user and should be denied any access to *datalake* tables.<br>
-Authe
+Authenticate as *user1*<br>
+
+> curl -ik --negotiate -u :  -X GET -H "Accept: text/xml" "http://hurds1:9090/datalake:testdata/*"
+```
+............
+<body>
+<h2>HTTP ERROR: 500</h2>
+<p>Problem accessing /datalake:testdata/*. Reason:
+<pre>    Request failed.</pre></p>
+<hr />
+</body>
+
+```
+* Test as *user2*
+*User2* is data administrator and should be able to read and modify the data.<br>
+Authenticate as *user2*. <br>
+Read *datalate:testdata*. The result data is Base64 encoded.<br>
+> curl -ik --negotiate -u :  -X GET -H "Accept: text/xml" "http://hurds1:9090/datalake:testdata/*"
+```
+............
+HTTP/1.1 200 OK
+........
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><CellSet><Row key="MQ=="><Cell column="Y2YxOm5hbWU=" timestamp="1561061404909">SGVsbG8=</Cell><Cell column="Y2YxOm51bWJlcg==" timestamp="1561061417353">MQ==</Cell></Row><Row key="Mg=="><Cell column="Y2YxOm5hbWU=" timestamp="1561061498304">SGVsbG8y</Cell><Cell column="Y2YxOm51bWJlcg==" timestamp="1561061498347">Mg==</Cell></Row><Row key="Mw=="><Cell column="Y2YxOm5hbWU=" timestamp="1561061498419">SGVsbG8z</Cell><Cell column="Y2YxOm51bWJlcg==" timestamp="1561063342967">Mw==</Cell></Row><Row key="NA=="><Cell column="Y2YxOm5hbWU=" timestamp="1564786098120">SGVsbG80</Cell></Row><Row key="NAo="><Cell column="Y2YxOm5hbWUK" timestamp="1564785434372">SGVsbG80Cg==</Cell></Row></CellSet>
+.........
+```
+Modify the data. The *curl* command below is the equivalence of *hbase shell* command: **put 'datalake:testdata',5,'cf1:name','Hello5'**<br>
+
+> curl -ik --negotiate -u :  -X PUT -H "Accept: text/xml" -H "Content-Type: text/xml" -d '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><CellSet><Row key="NA=="><Cell column="Y2YxOm5hbWU=">SGVsbG80</Cell></Row></CellSet>'    "http://hurds1:9090/datalake:testdata/1"
+```
+```
