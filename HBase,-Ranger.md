@@ -1,6 +1,5 @@
 # HBase
 Make sure that AD test users are prepared according to https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/README.md#ad-users-and-groups-used-for-testing.<br>
-
 | User | Group | Role
 | -- | -- | -- |
 | user1 | - | Malicious user, access blocked
@@ -82,7 +81,7 @@ ROW                                       COLUMN+CELL
 ERROR: org.apache.hadoop.hbase.security.AccessDeniedException: Insufficient permissions for user ‘user1@FYRE.NET',action: scannerOpen, tableName:datalake:testdata, family:cf1.
 ```
 # HBase REST API
-## Problem
+## Security gap
 There is a mistake in HDP 3.1. HBase REST API does not impersonate users, all activities are executed as *hbase* user. It means that any user having access to the HBase REST API server has full privileges in HBase regardless of any security settings. The fix is to replace *hbase-rest* jar delivered with the standard HDP payloads with the latest *hbase-rest* version. The test was conducted using *rel/2.2.0* GitHub version.<br>
 
 > git clone https://github.com/apache/hbase.git -b branch-2.0<br>
@@ -102,4 +101,41 @@ There is a mistake in HDP 3.1. HBase REST API does not impersonate users, all ac
 (assuming */home/hbase/hbase* as cloned Git repository)
 
 > ln -s  /home/hbase/hbase/hbase-rest/target/hbase-rest-2.0.6-SNAPSHOT.jar hbase-rest.jar<br>
+## Configure
+Custom hbase-site.xml<br>
 
+| Parameter | Value
+| -- | -- |
+|hbase.rest.support.proxyuser | true |
+
+HDFS, custome core-site.xml
+
+| Parameter | Value
+| -- | -- | 
+| hadoop.proxyuser.hbase.hosts | * 
+| hadoop.proxyuser.hbase.groups | *
+
+Restart all services affected.
+## Start and stop
+HBase REST API is not enabled as a default. Should be manually activated when the cluster is started.
+As *hbase* user on the host where HBase Master is installed.<br>
+>  /usr/hdp/current/hbase-master/bin/hbase-daemon.sh start rest -p 9090<br>
+
+Wait several minutes until the service is ready.<br>
+Verify that the server is responding.<br>
+>  nc -vz localhost 9090
+```
+Ncat: Version 7.50 ( https://nmap.org/ncat )
+Ncat: Connected to 127.0.0.1:9090.
+Ncat: 0 bytes sent, 0 bytes received in 0.01 seconds.
+```
+> 
+Stop or restart<br>
+>  /usr/hdp/current/hbase-master/bin/hbase-daemon.sh stop rest -p 9090<br>
+>  /usr/hdp/current/hbase-master/bin/hbase-daemon.sh restart rest -p 9090<br>
+
+# Test 
+The code samples below assume that HBase REST API server node is *hurds1.fyre.ibm.com* and the server is listening on port *9090*. Replace with the values corresponding to your environment.<br>
+## Test as *user1*
+*User1* is a malicious user and should be denied any access to *datalake* tables.<br>
+Authe
