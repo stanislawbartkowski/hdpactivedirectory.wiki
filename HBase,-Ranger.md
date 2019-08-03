@@ -151,7 +151,7 @@ Authenticate as *user1*<br>
 </body>
 
 ```
-* Test as *user2*
+## Test as *user2*
 *User2* is data administrator and should be able to read and modify the data.<br>
 Authenticate as *user2*. <br>
 Read *datalate:testdata*. The result data is Base64 encoded.<br>
@@ -163,8 +163,44 @@ HTTP/1.1 200 OK
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?><CellSet><Row key="MQ=="><Cell column="Y2YxOm5hbWU=" timestamp="1561061404909">SGVsbG8=</Cell><Cell column="Y2YxOm51bWJlcg==" timestamp="1561061417353">MQ==</Cell></Row><Row key="Mg=="><Cell column="Y2YxOm5hbWU=" timestamp="1561061498304">SGVsbG8y</Cell><Cell column="Y2YxOm51bWJlcg==" timestamp="1561061498347">Mg==</Cell></Row><Row key="Mw=="><Cell column="Y2YxOm5hbWU=" timestamp="1561061498419">SGVsbG8z</Cell><Cell column="Y2YxOm51bWJlcg==" timestamp="1561063342967">Mw==</Cell></Row><Row key="NA=="><Cell column="Y2YxOm5hbWU=" timestamp="1564786098120">SGVsbG80</Cell></Row><Row key="NAo="><Cell column="Y2YxOm5hbWUK" timestamp="1564785434372">SGVsbG80Cg==</Cell></Row></CellSet>
 .........
 ```
-Modify the data. The *curl* command below is the equivalence of *hbase shell* command: **put 'datalake:testdata',5,'cf1:name','Hello5'**<br>
+Modify the data. The *curl* command below is the equivalence of *hbase shell* command: **put 'datalake:testdata',4,'cf1:name','Hello4'**<br>
 
-> curl -ik --negotiate -u :  -X PUT -H "Accept: text/xml" -H "Content-Type: text/xml" -d '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><CellSet><Row key="NA=="><Cell column="Y2YxOm5hbWU=">SGVsbG80</Cell></Row></CellSet>'    "http://hurds1:9090/datalake:testdata/1"
+> curl -ik --negotiate -u :  -X PUT -H "Accept: text/xml" -H "Content-Type: text/xml" -d '\<?xml version="1.0" encoding="UTF-8" standalone="yes"?\>\<CellSet\>\<Row key="NA=="\>\<Cell column="Y2YxOm5hbWU="\>SGVsbG80\</Cell\>\</Row\>\</CellSet\>'    "http://hurds1:9090/datalake:testdata/1"<br>
 ```
+........
+HTTP/1.1 200 OK
+WWW-Authenticate: Negotiate 
+........
+```
+Using *hbase shell* verify that the expected data is added or modified.<br>
+> hbase shell<br>
+>> scan 'datalake:testdata'<br>
+```
+ROW                                  COLUMN+CELL                                                                                              
+ 1                                   column=cf1:name, timestamp=1561061404909, value=Hello                                                    
+ 1                                   column=cf1:number, timestamp=1561061417353, value=1                                                      
+ 2                                   column=cf1:name, timestamp=1561061498304, value=Hello2                                                   
+ 2                                   column=cf1:number, timestamp=1561061498347, value=2                                                      
+ 3                                   column=cf1:name, timestamp=1561061498419, value=Hello3                                                   
+ 3                                   column=cf1:number, timestamp=1561063342967, value=3                                                      
+ 4                                   column=cf1:name, timestamp=1564828239454, value=Hello4       
+```
+## Test as *user3*
+*Use2* is data scientist and shold access the *datalake* but is unable to modify the data.<br>
+Authenticate as *user3*.<br>
+> curl -ik --negotiate -u :  -X GET -H "Accept: text/xml" "http://hurds1:9090/datalake:testdata/*"
+```
+......
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><CellSet><Row key="MQ=="><Cell column="Y2YxOm5hbWU=" timestamp="1561061404909">SGVsbG8=</Cell><Cell column="Y2YxOm51bWJlcg==" timestamp="1561061417353">MQ==</Cell></Row><Row key="Mg=="><Cell column="Y2YxOm5hbWU=" timestamp="1561061498304">SGVsbG8y</Cell><Cell column="Y2YxOm51bWJlcg==" timestamp="1561061498347">Mg==</Cell></Row><Row key="Mw=="><Cell column="Y2YxOm5hbWU=" timestamp="1561061498419">SGVsbG8z</Cell><Cell column="Y2YxOm51bWJlcg==" timestamp="1561063342967">Mw==</Cell></Row><Row key="NA=="><Cell column="Y2YxOm5hbWU=" timestamp="1564828239454">SGVsbG80</Cell></Row><Row key="NAo="><Cell column="Y2YxOm5hbWUK" timestamp="1564785434372">SGVsbG80Cg==</Cell></Row></CellSet>[
+.....
+```
+Try to modify the data.
+> curl -ik --negotiate -u :  -X PUT -H "Accept: text/xml" -H "Content-Type: text/xml" -d '\<?xml version="1.0" encoding="UTF-8" standalone="yes"?\>\<CellSet\>\<Row key="NA=="\>\<Cell column="Y2YxOm5hbWU="\>SGVsbG80\</Cell\>\</Row\>\</CellSet\>'    "http://hurds1:9090/datalake:testdata/1"<br>
+
+```
+........
+Forbidden
+org.apache.hadoop.hbase.security.AccessDeniedException: org.apache.hadoop.hbase.security.AccessDeniedException: Insufficient permissions for user ‘user3',action: put, tableName:datalake:testdata, family:cf1, column: name
+	at org.apache.ranger.authorization.hbase.RangerAuthorizationCoprocessor.requirePermission(RangerAuthorizationCoprocessor.java:584
+...
 ```
