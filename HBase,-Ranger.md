@@ -8,6 +8,7 @@ Make sure that AD test users are prepared according to https://github.com/stanis
 | user3 | datascience | Data consumer, can read but cannot modify the data
 
 Enable Ranger plugin for HBase.<br>
+
 As *hbase* user, create HBase namespace *datalake*
 > su - hbase<br>
 > kinit<br>
@@ -18,7 +19,7 @@ As *hbase* user, create HBase namespace *datalake*
 * *user3*/*datascience* - is allowed only to read data in *datalake* namespace, cannot modify anything
 * *user1* - is denied any access to *datalake* namespace.
 # Create Ranger policy 
-As _HBase table_ use _datalake:*_. The policy should be define at the groups, datascience and dataadmin, level.<br>
+As _HBase table_ enter _datalake:*_. The policy should be defined at the group level.<br>
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-06-20%2021-30-46.png)
 # As user2
 >hbase shell<br>
