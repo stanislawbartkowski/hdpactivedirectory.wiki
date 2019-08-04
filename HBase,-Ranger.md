@@ -239,4 +239,12 @@ The access should be denied.
 > curl -ik --negotiate -u :  -H "Accept: text/xml" -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/hbase/datalake:testdata/*" 
 ## Test as *user2*
 Both tests, modify data and read data, should pass.<br>
->  curl -ik --negotiate -u :  -X PUT -H "Accept: text/xml" -H "Content-Type: text/xml" -d '\<?xml version="1.0" encoding="UTF-8" standalone="yes"?\>\<CellSet\>\<Row key="NA=="\>\<Cell column="Y2YxOm5hbWU="\>SGVsbG80\</Cell\>\</Row\>\</CellSet\>'    "https://a1.fyre.ibm.com:8443/gateway/default/hbase/datalake:testdata/1"
+>  curl -ik --negotiate -u :  -X PUT -H "Accept: text/xml" -H "Content-Type: text/xml" -d '\<?xml version="1.0" encoding="UTF-8" standalone="yes"?\>\<CellSet\>\<Row key="NA=="\>\<Cell column="Y2YxOm5hbWU="\>SGVsbG80\</Cell\>\</Row\>\</CellSet\>'    "https://a1.fyre.ibm.com:8443/gateway/default/hbase/datalake:testdata/1"<br>
+
+> curl -ik --negotiate -u : -H "Accept: text/xml" -X GET "https://a1.fyre.ibm.com:8443/gateway/default/hbase/datalake:testdata/*"
+## Test as *user3*
+Request to modify data should fail.
+>  curl -ik --negotiate -u :  -X PUT -H "Accept: text/xml" -H "Content-Type: text/xml" -d '\<?xml version="1.0" encoding="UTF-8" standalone="yes"?\>\<CellSet\>\<Row key="NA=="\>\<Cell column="Y2YxOm5hbWU="\>SGVsbG80\</Cell\>\</Row\>\</CellSet\>'    "https://a1.fyre.ibm.com:8443/gateway/default/hbase/datalake:testdata/1"<br>
+
+Reading the data should be successful
+> curl -ik --negotiate -u : -H "Accept: text/xml" -X GET "https://a1.fyre.ibm.com:8443/gateway/default/hbase/datalake:testdata/*"
