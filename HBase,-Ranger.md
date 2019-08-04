@@ -1,5 +1,6 @@
 # HBase
 Make sure that AD test users are prepared according to https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/README.md#ad-users-and-groups-used-for-testing.<br>
+
 | User | Group | Role
 | -- | -- | -- |
 | user1 | - | Malicious user, access blocked
@@ -186,7 +187,7 @@ ROW                                  COLUMN+CELL
  4                                   column=cf1:name, timestamp=1564828239454, value=Hello4       
 ```
 ## Test as *user3*
-*Use2* is data scientist and shold access the *datalake* but is unable to modify the data.<br>
+*User3* is data scientist and should be allowed to access the *datalake* but is unable to modify the data.<br>
 Authenticate as *user3*.<br>
 > curl -ik --negotiate -u :  -X GET -H "Accept: text/xml" "http://hurds1:9090/datalake:testdata/*"
 ```
@@ -214,4 +215,28 @@ To configure Knox HBase. Ambari->Knox->Configs->Advanced Topology. The default t
                 <url>http://{{hbase_master_host}}:{{hbase_master_port}}</url>
             </service>
 ```
-Replace with 
+Replace with valid host name and port number.<br>
+```XML
+     <service>
+                <role>WEBHBASE</role>
+                <url>http://hurds1.fyre.ibm.com:9090</url>
+            </service>
+```
+Restart the Knox service.
+Verify that Knox HBase is active and responding.<br>
+
+> curl -ik --negotiate -u :  -H "Accept: text/xml" -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/hbase/version"
+```
+Server: Jetty(9.4.12.v20180830)
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Version JVM="Oracle Corporation 1.8.0_212-25.212-b04" Jersey="" OS="Linux 3.10.0-957.21.3.el7.x86_64 amd64" REST="0.0.3" Server="jetty/9.3.25.v20180904"/>
+```
+# Test Knox HBase
+The tests are exactly the same as for HBase REST API directly. The only difference is that instead of the URL of HBase REST API, the Knox URL should be used. <br>
+The tests assume that Knox host name is *a1.fyre.ibm.com* and the Knox port is *8443*.
+## Test as *user1*
+The access should be denied.
+> curl -ik --negotiate -u :  -H "Accept: text/xml" -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/hbase/datalake:testdata/*" 
+## Test as *user2*
+Both tests, modify data and read data, should pass.<br>
+>  curl -ik --negotiate -u :  -X PUT -H "Accept: text/xml" -H "Content-Type: text/xml" -d '\<?xml version="1.0" encoding="UTF-8" standalone="yes"?\>\<CellSet\>\<Row key="NA=="\>\<Cell column="Y2YxOm5hbWU="\>SGVsbG80\</Cell\>\</Row\>\</CellSet\>'    "https://a1.fyre.ibm.com:8443/gateway/default/hbase/datalake:testdata/1"
