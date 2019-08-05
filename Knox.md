@@ -99,7 +99,7 @@ Replace JVM **--keystore** parameter with file path appropriate to your environm
 Test Knox again.
 > knoxcli.sh system-user-auth-test --cluster default<br>
 > knoxcli.sh user-auth-test --u user1 --cluster default 
-# Enable Knox AD membership.
+# Enable Knox AD group membership.
 So far, only user authentication is enabled. Next step is to allow authorization, assign a user to the groups. Before that, several additional information should be collected.
 
 | Information | Knox configuration key | Example
