@@ -24,6 +24,8 @@ As _HBase table_ enter _datalake:*_. The policy should be defined at the group l
 # As user2
 >hbase shell<br>
 ```
+create 'datalake:testdata','cf1'
+
 put 'datalake:testdata',1,'cf1:name','Hello'
 put 'datalake:testdata',1,'cf1:number',1
 
