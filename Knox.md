@@ -214,6 +214,13 @@ Example:
 ```
 Only users belonging to *dataadmin* or *datascience* groups can request the access to WebHDFS via Knox proxy. All other requestors are rejected at the gate.
 # SPNEGO authentication
+### HDFS proxy user
+Verify HDFS Custom core-site.xml
+
+| Parameter | Value
+| -- | -- |
+| hadoop.proxyuser.knox.hosts | {Knox host name } |
+| hadoop.proxyuser.knox.groups | * |
 ### Configure
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/setting_up_spnego_authentication.html<br>
 On Knox node, extract user principal from spnego Kerberos keytab.
