@@ -46,7 +46,30 @@ Prepare *provider* configuration.
       <param name="urls./**" value="authcBasic"/>
     </provider>
 ```
-Prepare, copy and paste the configuration into Ambari -> Knox -> Advanced topology. Replace existing *provider* definition valid for Demo OpenLDAP. Restart Knox.
+OpenLDAP example
+```XML
+<provider>
+      <role>authentication</role>
+      <name>ShiroProvider</name>
+      <enabled>true</enabled>
+      <param name="main.ldapRealm" value="org.apache.hadoop.gateway.shirorealm.KnoxLdapRealm"/>
+      <param name="main.ldapContextFactory" value="org.apache.hadoop.gateway.shirorealm.KnoxLdapContextFactory"/>
+      <param name="main.ldapRealm.contextFactory"  value="$ldapContextFactory"/>
+
+      <param name="main.ldapRealm.contextFactory.url"  value="ldap://ldap.sb.com"/>
+      <param name="main.ldapRealm.contextFactory.systemUsername"  value="cn=proxy,dc=sb,dc=com"/>
+      <param name="main.ldapRealm.contextFactory.systemPassword" value="*****"/>
+
+      <param name="main.ldapRealm.searchBase" value="dc=sb,dc=com"/>
+      <param name="main.ldapRealm.userSearchAttributeName" value="uid"/>
+      <param name="main.ldapRealm.userObjectClass" value="posixAccount"/>
+
+      <param name="urls./**" value="authcBasic"/>
+    </provider>
+
+```
+Prepare, copy and paste the configuration into Ambari -> Knox -> Advanced topology. Replace existing *provider* definition valid for Demo OpenLDAP. <br>
+Restart Knox.
 ### Test 
 Test the configuration using command line. 
 > knoxcli.sh system-user-auth-test --cluster default 
