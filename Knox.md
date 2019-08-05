@@ -21,7 +21,7 @@ Collect all necessary data:<br>
 | AD container for Knox users | main.ldapRealm.contextFactory.url | CN=centos,DC=fyre,DC=net
 | AD read only account able to scan the container | ain.ldapRealm.contextFactory.systemUsername | CN=hadoopsearch,CN=centos,DC=fyre,DC=net
 | Password | main.ldapRealm.contextFactory.systemPassword | ****
-| AD LDAP URL | main.ldapRealm.searchBase | ldap://verse1/fyre.net
+| AD LDAP URL | main.ldapRealm.searchBase | ldap://verse1.fyre.net
 # Enable Knox for non-secure AD LDAP
 ### Configure
 https://cwiki.apache.org/confluence/display/KNOX/Using+Apache+Knox+with+ActiveDirectory<br>Let's start with "Sample 3". This configuration allows AD user in *CN=centos,DC=fyre,DC=net* container to authenticate using over npn-secure LDAP connection.
