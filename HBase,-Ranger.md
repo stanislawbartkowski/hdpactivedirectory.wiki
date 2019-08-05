@@ -111,6 +111,7 @@ Custom hbase-site.xml<br>
 | Parameter | Value
 | -- | -- |
 |hbase.rest.support.proxyuser | true |
+|hbase.rest.authentication.type| kerberos|
 |hbase.rest.keytab.file | /etc/security/keytabs/hbase.service.keytab |
 |hbase.rest.kerberos.principal| \<appropriate principal\>
 
