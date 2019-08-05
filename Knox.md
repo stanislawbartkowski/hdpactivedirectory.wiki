@@ -110,7 +110,7 @@ So far, only user authentication is enabled. Next step is to allow authorization
 
 Prepare, copy and paste configuration parameter to enable group membership. The parameters should be added to `<provider>` definition in "Advanced topology" tab.
 
-```
+```XML
 <param name ="main.ldapGroupContextFactory" value="org.apache.hadoop.gateway.shirorealm.KnoxLdapContextFactory" />
 <param name="main.ldapRealm.memberAttributeValueTemplate" value="CN={0},CN=centos,DC=fyre,DC=net"/>
 <param name="main.ldapRealm.authorizationEnabled" value="true"/>
@@ -120,6 +120,18 @@ Prepare, copy and paste configuration parameter to enable group membership. The 
 <param name="main.ldapRealm.groupObjectClass" value="group"/>
 <param name="main.ldapRealm.groupIdAttribute" value="sAMAccountName"/>
 <param name="main.ldapRealm.memberAttribute" value="member"/>
+```
+Example for OpenLDAP.
+```XML
+<param name ="main.ldapGroupContextFactory" value="org.apache.hadoop.gateway.shirorealm.KnoxLdapContextFactory" />
+<param name="main.ldapRealm.memberAttributeValueTemplate" value="cn={0},ou=users,dc=sb,dc=com"/>
+<param name="main.ldapRealm.authorizationEnabled" value="true"/>
+
+<param name="main.ldapRealm.userSearchBase" value="dc=sb,dc=com"/>
+<param name="main.ldapRealm.groupSearchBase" value="dc=sb,dc=com"/>
+<param name="main.ldapRealm.groupObjectClass" value="posixGroup"/>
+<param name="main.ldapRealm.groupIdAttribute" value="cn"/>
+<param name="main.ldapRealm.memberAttribute" value="memberUid"/>
 ```
 Several explanations.<br>
 
