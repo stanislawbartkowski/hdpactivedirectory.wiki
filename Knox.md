@@ -8,10 +8,10 @@ From a practical point of view, if Shiro AD/LDAP is active, the command line *cu
 Make sure that Knox host can access AD directory LDAP/LDAPS tree. It is described here https://github.com/stanislawbartkowski/wikis/wiki/HDP-2.6.5-and-Active-Directory <br>
 In Active Directory, create or identify a separate container for Knox users. Also, create a separate user with search permission able to scan the content of the container.
 Make sure that the user can bind and read the container.
-> ldapsearch -b "cn=centos,dc=fyre,dc=net"   -W  -D CN=hadoopsearch,CN=centos,DC=fyre,DC=net -H ldap://verse1/fyre.net<br>
+> ldapsearch -b "cn=centos,dc=fyre,dc=net"   -W  -D CN=hadoopsearch,CN=centos,DC=fyre,DC=net -H ldap://verse1.fyre.net<br>
 
 Enable secure LDAP connection.
-> ldapsearch -b "cn=centos,dc=fyre,dc=net"   -W  -D CN=hadoopsearch,CN=centos,DC=fyre,DC=net -H ldaps://verse1/fyre.net<br>
+> ldapsearch -b "cn=centos,dc=fyre,dc=net"   -W  -D CN=hadoopsearch,CN=centos,DC=fyre,DC=net -H ldaps://verse1.fyre.net<br>
 
 Collect all necessary data:<br>
 
