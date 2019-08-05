@@ -135,7 +135,11 @@ Ncat: Version 7.50 ( https://nmap.org/ncat )
 Ncat: Connected to 127.0.0.1:9090.
 Ncat: 0 bytes sent, 0 bytes received in 0.01 seconds.
 ```
-> 
+> curl -ik --negotiate -u : -H "Accept: text/xml" -X GET "http://http://hurds1.fyre.ibm.com:9090/version"<br>
+```
+...............
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Version JVM="Oracle Corporation 1.8.0_201-25.201-b09" Jersey="" OS="Linux 3.10.0-957.10.1.el7.x86_64 amd64" REST="0.0.3" Server="jetty/9.3.25.v20180904"/>
+```
 Stop or restart<br>
 >  /usr/hdp/current/hbase-master/bin/hbase-daemon.sh stop rest -p 9090<br>
 >  /usr/hdp/current/hbase-master/bin/hbase-daemon.sh restart rest -p 9090<br>
@@ -146,7 +150,7 @@ The code samples below assume that HBase REST API server node is *hurds1.fyre.ib
 *User1* is a malicious user and should be denied any access to *datalake* tables.<br>
 Authenticate as *user1*<br>
 
-> curl -ik --negotiate -u :  -X GET -H "Accept: text/xml" "http://hurds1:9090/datalake:testdata/*"
+> curl -ik --negotiate -u :  -X GET -H "Accept: text/xml" "http://hurds1.fyre.ibm.com:9090/datalake:testdata/*"
 ```
 ............
 <body>
