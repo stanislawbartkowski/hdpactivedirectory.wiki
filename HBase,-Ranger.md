@@ -111,6 +111,8 @@ Custom hbase-site.xml<br>
 | Parameter | Value
 | -- | -- |
 |hbase.rest.support.proxyuser | true |
+|hbase.rest.keytab.file | /etc/security/keytabs/hbase.service.keytab |
+|hbase.rest.kerberos.principal| \<appropriate principal\>
 
 HDFS, custome core-site.xml
 
