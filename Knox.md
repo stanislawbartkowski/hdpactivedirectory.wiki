@@ -172,7 +172,7 @@ ldapbinddnpassword has been successfully created.
 Verify that alias is enlisted in keystore.
 > knoxcli.sh list-alias --cluster default<br>
 ```
-Listing aliases for: default
+Listing aliases for default
 ldapbinddnpassword
 encryptquerystring
 
@@ -186,7 +186,7 @@ In Knox configuration panel, replace plain password with the alias and restart K
 </param>
 ```
 # Secure access to Knox services
-Access to the services can be restricted in Knox. As a default, all users and hosts can access service. "Can access" here means only not to be rejected by Knox itself. Beyond Knox, the service is still guarded by security means appropriate to the service requested. Knox is only the first line of defense.
+Access to the services can be restricted in Knox. As a default, all users and hosts can access service. "Can access" here means only not to be rejected by Knox itself. Beyond Knox, the service is still guarded by security means appropriate to the service requested. Knox is only the first line of defence.
 The access to Knox service can be restricted by modifying Authorization Provider section.<br>
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/setting_up_authorization_provider.html<br>
 As a default, the provider is defined as:
@@ -302,4 +302,18 @@ WWW-Authenticate: Negotiate
 ............
 {"FileStatuses":{"FileStatus":[{"accessTime":0,"blockSize":0,"childrenNum":1,"fileId":16887,"group":"hdfs","length":0,"modificationTime":1549312341745,"owner":"hdfs","pathSuffix":"amshbase","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},{"accessTime":0,"blockSize":0,"childrenNum":2,"fileId":16392,"group":"hadoop","length":0,"modificationTime":1549369210165,"owner":"yarn","pathSuffix":"app-logs","permission":"777","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
 .....
+```
+## HA for WebHDFS
+If case of NameNode configured for HA, additional setting is required. <br>
+https://community.cloudera.com/t5/Community-Articles/How-to-configure-a-Knox-topology-for-namenode-HA/ta-p/244543<br>
+HA provider for WebHDFS should be added to default *topology*, gateway section.
+```XML
+<provider>
+  <role>ha</role>
+  <name>HaProvider</name>
+  <enabled>true</enabled>
+  <param>
+    <name>WEBHDFS</name>                <value>maxFailoverAttempts=3;failoverSleep=1000;maxRetryAttempts=300;retrySleep=1000;enabled=true</value>
+     </param>
+</provider>
 ```
