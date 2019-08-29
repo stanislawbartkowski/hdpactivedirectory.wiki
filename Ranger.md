@@ -75,5 +75,5 @@ There are two additional configuration parameters to control that.
 
 | Parameter | Description | Default | Value
 | -- | -- | -- | -- |
-| ranger.usersync.ldap.groupname.caseconversion | Modify lower/upper case for group names | none (preserve case) | none<br>upper<br>lower 
-| ranger.usersync.ldap.username.caseconversion | Modify lower/upper case for user names | none (preserve case) | none<br>upper<br>lower 
+| ranger.usersync.ldap.groupname.caseconversion | Modify group names to lower/upper case or keep unchanged | none (preserve case) | none<br>upper<br>lower 
+| ranger.usersync.ldap.username.caseconversion | The same for user names | none (preserve case) | none<br>upper<br>lower 
