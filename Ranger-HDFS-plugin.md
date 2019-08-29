@@ -16,6 +16,6 @@ Verify in Ranger console that users and groups are at hand.
 Create a policy in Ranger and give the policy several minutes to set in. The policy is defined at the group level. *dataadmin* group has read/write access to the */apps/datalake* path, *datascience* group can only read the data. All other users should be denied while trying to access the path.
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2017-20-20.png)
 Then repeat the test described here, it is expected to yield the same result.<br>
-https://github.com/stanislawbartkowski/wikis/wiki/HDP-2.6.5-and-Active-Directory#test2-authorization<br>
+https://github.com/stanislawbartkowski/wikis/wiki/HDP-2.6.5-3.1-and-Active-Directory#test2-authorization<br>
 When the test is completed, verify the Ranger/Audit panel. all denied requests are reported there.
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2017-33-52.png)
