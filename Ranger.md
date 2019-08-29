@@ -70,3 +70,10 @@ Check the content of */var/log/ranger/usersync/usersync.log* file. Look for info
 Open Ranger admin panel, AD users and groups found should be reported there.
 
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2015-47-18.png)
+## Lower/upper case in user and group names
+There are two additional configuration parameters to control that. 
+
+| Parameter | Description | Default | Value
+| -- | -- | -- | -- |
+| ranger.usersync.ldap.groupname.caseconversion | Modify lower/upper case for group names | none (preserve case) | none<br>upper<br>lower 
+| ranger.usersync.ldap.username.caseconversion | Modify lower/upper case for user names | none (preserve case) | none<br>upper<br>lower 
