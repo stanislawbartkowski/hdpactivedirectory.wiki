@@ -313,7 +313,9 @@ HA provider for WebHDFS should be added to default *topology*, gateway section.
   <name>HaProvider</name>
   <enabled>true</enabled>
   <param>
-    <name>WEBHDFS</name>                <value>maxFailoverAttempts=3;failoverSleep=1000;maxRetryAttempts=300;retrySleep=1000;enabled=true</value>
-     </param>
+    <name>WEBHDFS</name>
+         <value>maxFailoverAttempts=3;failoverSleep=1000;maxRetryAttempts=300;retrySleep=1000;enabled=true</value>
+
+  </param>
 </provider>
 ```
