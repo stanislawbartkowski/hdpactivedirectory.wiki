@@ -128,6 +128,44 @@ In *Ambari->Zeppelin->Configs-> Advanced zeppelin-site* enter the following conf
 Restart Zepppelin. <br>
 Open Zeppelin UI using a secure connection, for instance: https://a1.fyre.ibm.com:9995 <br>
 Network traffic is encrypted but the site is still reported as "non-secure" because the server certificate is self-signed.
+## PAM authentication for Zeppelin
+Assuming CentOs or RedHat hosts integrated and registered in Active Directory domain, it is also possible to enable PAM authentication in Zeppelin. PAM authentication compromises local Linux users and Active Directory users.<br>
+To enable PAM, go to *Advanced zeppelin-shiro-ini* panel and remove almost everything except lines related to PAM. 
+```XML
+[main]
 
+### A sample PAM configuration
+pamRealm=org.apache.zeppelin.realm.PamRealm
+pamRealm.service=sshd
 
+sessionManager = org.apache.shiro.web.session.mgt.DefaultWebSessionManager
+### If caching of user is required then uncomment below lines
+cacheManager = org.apache.shiro.cache.MemoryConstrainedCacheManager
+securityManager.cacheManager = $cacheManager
 
+cookie = org.apache.shiro.web.servlet.SimpleCookie
+cookie.name = JSESSIONID
+#Uncomment the line below when running Zeppelin-Server in HTTPS mode
+#cookie.secure = true
+cookie.httpOnly = true
+sessionManager.sessionIdCookie = $cookie
+
+securityManager.sessionManager = $sessionManager
+# 86,400,000 milliseconds = 24 hour
+securityManager.sessionManager.globalSessionTimeout = 86400000
+shiro.loginUrl = /api/login
+
+[urls]
+# This section is used for url-based security.
+# You can secure interpreter, configuration and credential information by urls. Comment or uncomment the below urls that you want to hide.
+# anon means the access is anonymous.
+# authc means Form based Auth Security
+# To enfore security, comment the line below and uncomment the next one
+/api/version = anon
+#/api/interpreter/** = authc, roles[admin]
+#/api/configurations/** = authc, roles[admin]
+#/api/credential/** = authc, roles[admin]
+#/** = anon
+/** = authc
+```
+Save and restart Zeppelin. 
