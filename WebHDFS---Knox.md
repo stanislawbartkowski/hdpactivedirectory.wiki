@@ -43,7 +43,7 @@ Add additional provider for WebHDFS HA
 # Knox-WebHDFS test
 ## Basic test
 Without Knox enabled for SPNEGO, only basic user/password authentication is possible. Run the command:
-> curl -i -k  -vvv -u user1  -X GET "https://\<NN-hostname\>:8443/gateway/default/webhdfs/v1/?op=LISTSTATUS"
+> curl -i -k  -vvv -u user1  -X GET "https://\<KNOX-hostname\>:8443/gateway/default/webhdfs/v1/?op=LISTSTATUS"
 ```
 ............
 {"FileStatuses":{"FileStatus":[{"accessTime":0,"blockSize":0,"childrenNum":1,"fileId":16887,"group":"hdfs","length":0,"modificationTime":1549312341745,"owner":"hdfs","pathSuffix":"amshbase","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},{"accessTime":0,"blockSize":0,"childrenNum":2,"fileId":16392,"group":"hadoop","length":0,"modificationTime":1549369210165,"owner":"yarn","pathSuffix":"app-logs","permission":"777","replication":0,"storagePolicy":0,"type":"DIRECTORY"},{"accessTime":0,"blockSize":0,"childrenNum":4,"fileId":16569,"group":"hdfs","length":0,"modificationTime":1549825627288,"owner":"hdfs","pathSuffix":"apps","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
