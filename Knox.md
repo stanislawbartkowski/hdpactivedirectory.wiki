@@ -149,6 +149,10 @@ DN for *user1* account is *CN=User1,CN=centos,DC=fyre,DC=net*. So the template t
 *main.ldapRealm.memberAttribute* is the LDAP attribute in AD group property where group members are stored.
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-07%2020-12-15.png)
 
+* Additional remark, group membership for OpenLDAP.* The *memberUid* attribute of the group should contain values of *uid* attribute of the group. Below is an example of *ldapusers* group containing *perf*, *user1* and *user2* users.
+
+
+
 Save the configuration and restart Knox. Run the test (mark --g option).
 > knoxcli.sh user-auth-test --u user1 --cluster default --g
 ```
