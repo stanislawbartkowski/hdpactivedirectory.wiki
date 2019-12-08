@@ -164,6 +164,10 @@ Authenticate as *user1*<br>
 </body>
 
 ```
+
+List all tables.<br>
+> curl -ik --negotiate -u : -H "Accept: text/xml" -X GET "http://http://hurds1.fyre.ibm.com:9090"<br>
+<br>
 ## Test as *user2*
 *User2* is data administrator and should be able to read and modify the data.<br>
 Authenticate as *user2*. <br>
