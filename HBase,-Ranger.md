@@ -143,6 +143,11 @@ Ncat: 0 bytes sent, 0 bytes received in 0.01 seconds.
 ...............
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?><Version JVM="Oracle Corporation 1.8.0_201-25.201-b09" Jersey="" OS="Linux 3.10.0-957.10.1.el7.x86_64 amd64" REST="0.0.3" Server="jetty/9.3.25.v20180904"/>
 ```
+
+List all tables.<br>
+> curl -ik --negotiate -u : -H "Accept: text/xml" -X GET "http://http://hurds1.fyre.ibm.com:9090"<br>
+<br>
+
 Stop or restart<br>
 >  /usr/hdp/current/hbase-master/bin/hbase-daemon.sh stop rest -p 9090<br>
 >  /usr/hdp/current/hbase-master/bin/hbase-daemon.sh restart rest -p 9090<br>
@@ -164,10 +169,6 @@ Authenticate as *user1*<br>
 </body>
 
 ```
-
-List all tables.<br>
-> curl -ik --negotiate -u : -H "Accept: text/xml" -X GET "http://http://hurds1.fyre.ibm.com:9090"<br>
-<br>
 ## Test as *user2*
 *User2* is data administrator and should be able to read and modify the data.<br>
 Authenticate as *user2*. <br>
