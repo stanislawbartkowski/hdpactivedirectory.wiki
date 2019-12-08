@@ -324,7 +324,7 @@ HA provider for WebHDFS should be added to default *topology*, gateway section.
 </provider>
 ```
 ## Knox PAM authentication
-Assuming CentOs or Red HaT hosts integrated and registered in Active Directory, the option is to enable PAM Knox authentication. PAM authentication compromises local Linux and AD users or any authentication provider configured for PAM. <br>
+Assuming CentOs or RedHat hosts integrated and registered in Active Directory, the option is to enable PAM Knox authentication. PAM authentication compromises local Linux and AD users or any authentication provider configured for PAM. <br>
 https://docs.hortonworks.com/HDPDocuments/HDP3/HDP-3.1.0/configuring-proxy-knox/content/setting_up_pam_authentication.html<br>
 To enable PAM authentication, specify Shiro PAM provider in *Knox -> Config -> Advance topology*.
 ```XML
