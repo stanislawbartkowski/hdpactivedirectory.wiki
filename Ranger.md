@@ -71,7 +71,7 @@ Open Ranger admin panel, AD users and groups found should be reported there.
 
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2015-47-18.png)
 ## Lower/upper case in user and group names
-There are two additional configuration parameters to control that. 
+There are two additional configuration parameters to control it. 
 
 | Parameter | Description | Default | Value
 | -- | -- | -- | -- |
