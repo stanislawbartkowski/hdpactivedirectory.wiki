@@ -85,7 +85,8 @@ Example: ldaps://verse1.fyre.net<br>
 Prepare the following data.<br>
 * Usersync truststore, example: /usr/hdp/current/ranger-usersync/conf/mytruststore.jks
 * Usersync truststore password
-* AD certificate, example: /etc/openldap//adroot.crt 
+* AD certificate, example: /etc/openldap//adroot.crt
+ 
 Create trusted store containing AD certificate.<br>
 (as user ranger)<br>
 >  keytool -import -file /etc/openldap//adroot.crt -alias usersync -keystore /usr/hdp/current/ranger-usersync/conf/mytruststore.jks<br>
