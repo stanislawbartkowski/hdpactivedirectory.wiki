@@ -89,6 +89,7 @@ Prepare the following data.<br>
 Create trusted store containing AD certificate.<br>
 (as user ranger)<br>
 >  keytool -import -file /etc/openldap//adroot.crt -alias usersync -keystore /usr/hdp/current/ranger-usersync/conf/mytruststore.jks<br>
+
 Verify:<br>
 > keytool -list -keystore /usr/hdp/current/ranger-usersync/conf/mytruststore.jks
 ```
