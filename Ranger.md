@@ -77,3 +77,30 @@ There are two additional configuration parameters to control it.
 | -- | -- | -- | -- |
 | ranger.usersync.ldap.groupname.caseconversion | Modify group names to lower/upper case or keep unchanged | none (preserve case) | none<br>upper<br>lower 
 | ranger.usersync.ldap.username.caseconversion | The same for user names | none (preserve case) | none<br>upper<br>lower 
+## Secure LDAP
+Obtain AD certificate and make sure that secure connection with AD/LDAP is working.<be>
+https://github.com/stanislawbartkowski/wikis/wiki/HDP-2.6.5-3.1-and-Active-Directory#get-ad-certificate<br>
+In Ranger configuration panel, change the LDAP URL to secure. <be>
+Example: ldaps://verse1.fyre.net<br>
+Prepare the following data.<br>
+* Usersync truststore, example: /usr/hdp/current/ranger-usersync/conf/mytruststore.jks
+* Usersync truststore password
+* AD certificate, example: /etc/openldap//adroot.crt 
+Create trusted store containing AD certificate.<br>
+(as user ranger)<br>
+>  keytool -import -file /etc/openldap//adroot.crt -alias usersync -keystore /usr/hdp/current/ranger-usersync/conf/mytruststore.jks<br>
+Verify:<br>
+> keytool -list -keystore /usr/hdp/current/ranger-usersync/conf/mytruststore.jks
+```
+Enter keystore password:  
+Keystore type: jks
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+usersync, Mar 24, 2020, trustedCertEntry, 
+Certificate fingerprint (SHA1): 67:E2:01:ED:36:1C:1F:4B:AA:2C:B5:07:D1:92:E6:5E:B3:70:ED:8E
+```
+In Ambari Console, configure trusted store. Ambari -> Ranger -> Advanced -> Advanced ranger-ugsycc-site.
+
+
