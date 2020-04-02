@@ -33,7 +33,7 @@ Certificate fingerprint (SHA1): 67:E2:01:ED:36:1C:1F:4B:AA:2C:B5:07:D1:92:E6:5E:
 
 ```
 Ranger->Configs->Advanced->Advanced ranger-admin-site<br>
-If defaults are used, the only password should be changed.<br>
+If defaults are used, only the password should be changed.<br>
 
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202020-04-02%2014-17-27.png)
 ## Ranger UI AD authentication
@@ -48,8 +48,9 @@ Collect necessary data
 | AD User Search Filter | default (sAMAccountName={0})
 
 Ranger->Config->Advanced->AD settings<br>
-If defaults are user, only AD Bind Password, Domain Name and AD Base DN should be updated.<br>
+If defaults are used, only AD Bind Password, Domain Name and AD Base DN should be updated.<br>
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202020-04-02%2014-21-28.png)
 ## Troubleshooting
 Browse through /var/log/ranger/admin/ xa_portal.log<br>
-Increase the granularity of log produced in Ranger->Configs->Advance->Advanced admin-log4j panel to make log more verbose.
+
+Increase the granularity of log produced in Ranger->Configs->Advance->Advanced admin-log4j panel to make the log more verbose.
