@@ -9,7 +9,7 @@ Several lessons learned:
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/configuring_ranger_authentication.html<br>
 Make sure that LDAP/LDAPS connection to AD is working. More details:<br>
 https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Knox#prerequisites-for-active-directoryldap-authentication<br>
-On Ranger host, verify that */etc/ranger-usersync/2.6.5.1050-37/0/.ugsync.jceks.crc* fike can be read by *ranger* user. If not, run the command:
+On Ranger host, verify that */etc/ranger-usersync/2.6.5.1050-37/0/.ugsync.jceks.crc* file can be read by *ranger* user. If not, run the command:
 > chown ranger:ranger /etc/ranger-usersync/2.6.5.1050-37/0/.ugsync.jceks.crc<br>
 
 Collect data
