@@ -32,7 +32,7 @@ Collect all necessary information
 
 ## Configure Ambari server console for LDAP
 > ambari-console setup-ldap<br>
-
+<br/>
 As "type of LDAP you want to use" choose "Generic LDAP". As "Use SSL" choose "false". Provide information above or accept defaults otherwise.<br>
 Example session:
 ```bash
