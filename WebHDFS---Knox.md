@@ -23,7 +23,8 @@ Verify the value of *hadoop.proxyuser.knox.groups* property in HDFS panel. HDFS 
 ```
 Restart all services impacted.
 # Configure Knox-WebHDFS
-Knox-WebHDFS service is enabled out of the box. The only possible configuration is to restrict the access to the service. As a default, all users and hosts can access Knox-WebHDFS.<br>
+If Ranger plugin for Knox is not enabled, Knox-WebHDFS service is enabled out of the box The only possible configuration is to restrict the access to the service. As a default, all users and hosts can access Knox-WebHDFS.<br>
+If Ranger plugin for Knox services is enabled, the Knox services are blocked. The proper Ranger policy for Knox should be created beforehand.<br>
 More details: https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Knox#secure-access-to-knox-services
 # NameNode HA
 https://community.hortonworks.com/articles/86188/how-to-configure-a-knox-topology-for-namenode-ha.html
