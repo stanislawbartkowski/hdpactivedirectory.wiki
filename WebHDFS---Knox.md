@@ -54,6 +54,7 @@ Assuming KnoxSSO (SPNEGO) is enabled, run equivalent command, the respond body s
 >curl -ik --negotiate -u :  -X GET  "https://\<NN-hostname\>:8443/gateway/default/webhdfs/v1/?op=LISTSTATUS"
 ## Authorization test
 ### Test environment
+Prepare a simple test environment https://github.com/stanislawbartkowski/hdpactivedirectory#ad-users-and-groups-used-for-testing<br>
 Assume we have the HDFS directory */apps/datalake*.
 ```
 hdfs dfs -ls /apps
