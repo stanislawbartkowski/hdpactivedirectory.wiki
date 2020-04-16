@@ -133,7 +133,7 @@ Assuming Knox SPNEGO is enabled
 > kinit user3<br>
 > curl -ik --negotiate -u :  -X GET  "https://\<NNhostname\>:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=OPEN"<br>
 > curl -ik --negotiate -u :  -X GET {copy and parte URL}<br>
-> curl -ik --negotiate -u :  -X DELETE  "https://\<NNhostname\>.fyre.ibm.com:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=DELETE"
+> curl -ik --negotiate -u :  -X DELETE  "https://\<NNhostname\>:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=DELETE"
 ### *user1*, access to */apps/datalake* forbidden
 > curl -ik -u user1  -X GET  "https://\<NNhostname\>:8443/gateway/default/webhdfs/v1/apps/datalake/data.txt?op=OPEN"
 ```
