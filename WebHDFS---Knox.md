@@ -62,6 +62,7 @@ Found 4 items
 drwxr-x---   - user2    datascience          0 2019-02-10 20:19 /apps/datalake
 ...
 ```
+Recommended option is also to make *hdfs* the solely owner of the directory, apply *700* permissions and assign privileges using *Ranger* authorization tool.
 Expected result:
 * *user2* is a data owner, can upload and delete data in */apps/datalake* directory
 * *user3* belongs to *datascience* group, can read data but is not allowed to make any modification in */apps/datalake*
