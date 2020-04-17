@@ -28,6 +28,7 @@ Example command:
 Make sure that local desktop can connect to Knox secure port and handshaking is enabled.
 
 > openssl s_client -connect localhost:8443<br>
+
 ## Modify Knox gateway.dispatch.whitelist
 Because we are going to connect using *localhost*, the Knox is not recognizing it as trusted host.
 Knox->Configs->Advanced gateway-site<br>
