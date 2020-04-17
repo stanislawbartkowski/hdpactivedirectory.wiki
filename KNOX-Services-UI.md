@@ -48,4 +48,4 @@ Service definition:
     <url>http://mdp1.sb.com:18081</url>
   </service>
 ```
-Open URL: https://<Knox host>:8443/gateway/default/sparkhistory/
+Open URL https://<Knox host>:8443/gateway/default/sparkhistory/
