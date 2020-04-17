@@ -34,5 +34,5 @@ Because we are going to connect using *localhost*, the Knox is not recognizing i
 
 Knox->Configs->Advanced gateway-site<br>
 Replace *DEFAULT* with regular expression  .* <br>
-Restart Knox
+Restart Knox and open URL https://localhost:8443/gateway/default/yarn/
 
