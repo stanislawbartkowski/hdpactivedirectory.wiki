@@ -30,7 +30,8 @@ Make sure that local desktop can connect to Knox secure port and handshaking is 
 > openssl s_client -connect localhost:8443<br>
 
 ## Modify Knox gateway.dispatch.whitelist
-Because we are going to connect using *localhost*, the Knox is not recognizing it as trusted host.
+Because we are going to connect using *localhost*, the Knox is not recognizing it as trusted host.<br>
+
 Knox->Configs->Advanced gateway-site<br>
 Replace *DEFAULT* with regular expression  .* <br>
 Restart Knox
