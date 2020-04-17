@@ -36,3 +36,16 @@ Knox->Configs->Advanced gateway-site<br>
 Replace *DEFAULT* with regular expression  .* <br>
 Restart Knox and open URL https://localhost:8443/gateway/default/yarn/
 
+# Spark History UI
+Discover Spark History hostname and port. For instance: *mdp1.sb.com:18081*<br>
+
+Knox->Configs->Advanced topology<br>
+
+Service definition:
+```
+<service>
+    <role>SPARKHISTORYUI</role>
+    <url>http://mdp1.sb.com:18081</url>
+  </service>
+```
+Open URL: https://<Knox host>:8443/gateway/default/sparkhistory/
