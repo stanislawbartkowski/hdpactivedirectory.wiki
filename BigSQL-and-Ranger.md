@@ -86,7 +86,7 @@ SQL0551N  The statement failed because the authorization ID does not have the
 required authorization or privilege to perform the operation.  Authorization 
 ID: "USER3".  Operation: "DROP TABLE". Object: "TESTDB.TEST".  SQLSTATE=42501
 ```
-** As *user1*
+## As *user1*
 Expected result: malicious user, any access to data denied.
 > db2 connect to bigsql user user1<br>
 > db2 set current schema testdb<br>
