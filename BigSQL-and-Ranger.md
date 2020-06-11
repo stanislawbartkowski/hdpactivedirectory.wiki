@@ -8,4 +8,11 @@ Keep in mind, that BigSQL security bypasses Hive security. So if the user access
 After successful installation, the BigSQL Ranger panel should be visible.
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202020-06-11%2011-33-04.png)
 
+## Test
+Follow the pattern https://github.com/stanislawbartkowski/hdpactivedirectory#ad-users-and-groups-used-for-testing.
+| User | Group | Description |
+| -- | -- | -- |
+| user1 | (no group) | malicious user, access forbidden
+| user2 | dataadmin | full access, can create and update tables
+| user3 | datascience | read-only access, SELECT
 
