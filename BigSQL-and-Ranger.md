@@ -24,3 +24,6 @@ As *bigsql user* (BigSQL administrator) create schema testdb. BigSQL allows a si
 ```
 DB20000I  The SQL command completed successfully.
 ```
+### Create an appropriate policy in Ranger UI
+Malicious user *user1* does not belong to any group, therefore is not covered by this policy setting.
+![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202020-06-11%2011-55-11.png)
