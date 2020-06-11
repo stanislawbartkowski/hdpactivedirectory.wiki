@@ -18,7 +18,7 @@ Follow the pattern https://github.com/stanislawbartkowski/hdpactivedirectory#ad-
 | user3 | datascience | read-only access, SELECT
 
 ### Create test database
-As bigsql administrator create schema testdb. BigSQL allows a single database only, so the BigSQL schema maps to Hive database.
+As *bigsql user* (BigSQL administrator) create schema testdb. BigSQL allows a single database only, so the BigSQL schema maps to Hive database.
 > db2 connect to bigsql user bigsql<br>
 > db2 create schema testdb
 ```
