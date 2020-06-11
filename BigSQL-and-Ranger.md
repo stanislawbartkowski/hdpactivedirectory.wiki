@@ -9,6 +9,7 @@ After successful installation, the BigSQL Ranger panel should be visible.
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202020-06-11%2011-33-04.png)
 
 ## Test
+### Test scenario
 Follow the pattern https://github.com/stanislawbartkowski/hdpactivedirectory#ad-users-and-groups-used-for-testing.
 | User | Group | Description |
 | -- | -- | -- |
@@ -16,3 +17,10 @@ Follow the pattern https://github.com/stanislawbartkowski/hdpactivedirectory#ad-
 | user2 | dataadmin | full access, can create and update tables
 | user3 | datascience | read-only access, SELECT
 
+### Create test database
+As bigsql administrator create schema testdb. BigSQL allows a single database only, so the BigSQL schema maps to Hive database.
+> db2 connect to bigsql user bigsql<br>
+> db2 create schema testdb
+```
+DB20000I  The SQL command completed successfully.
+```
