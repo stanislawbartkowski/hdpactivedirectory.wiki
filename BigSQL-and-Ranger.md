@@ -101,13 +101,14 @@ Ranger audit option allows monitoring BigSQL access and detecting inappropriate 
 For instance, the malicious *user1* should leave the following traces.
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202020-06-12%2022-52-08.png)
 <br>
-## Troubleshooting<br>
+## Troubleshooting
 <br>
 If Ranger audit is activated after BigSQL Ranger plugin was enabled, configuring BigSQL Ranger audit should be configured manually. 
+
 https://www.ibm.com/support/knowledgecenter/en/SSCRJT_6.0.0/com.ibm.swg.im.bigsql.doc/doc/admin_ranger_audit_enable.html
 <br>
 <br>
-If Ranger BigSQL entries are not visible in Ranger audit, verify Infra Solr->Configs->Advanced->Advanced infra-solr-security-json->Ranger audit service users. Add *bigsql* user if not included and restart *Infra Solr* component.<br>
+If Ranger BigSQL entries are not visible in Ranger audit, verify Infra Solr->Configs->Advanced->Advanced infra-solr-security-json->Ranger audit service users. Add bigsql user if not included and restart Infra Solr component.<br>
 
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202020-06-12%2023-08-24.png)
 
