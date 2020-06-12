@@ -55,7 +55,7 @@ ID          NAME
   2 record(s) selected.
 
 ```
-## As *user3*
+### As *user3*
 Expected result: only SELECT access, any other access type is not allowed.
 > db2 connect to bigsql user user3<br>
 > db2 set current schema testdb<br>
@@ -86,7 +86,7 @@ SQL0551N  The statement failed because the authorization ID does not have the
 required authorization or privilege to perform the operation.  Authorization 
 ID: "USER3".  Operation: "DROP TABLE". Object: "TESTDB.TEST".  SQLSTATE=42501
 ```
-## As *user1*
+### As *user1*
 Expected result: malicious user, any access to data denied.
 > db2 connect to bigsql user user1<br>
 > db2 set current schema testdb<br>
@@ -96,5 +96,17 @@ SQL0551N  The statement failed because the authorization ID does not have the
 required authorization or privilege to perform the operation.  Authorization 
 ID: "USER1".  Operation: "SELECT". Object: "TESTDB.TEST".  SQLSTATE=42501
 ```
+## Ranger auditing
+Ranger audit option allows monitoring BigSQL access and detecting inappropriate behaviour. <br>
+For instance, the malicious *user1* should leave the following traces.
+![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202020-06-12%2022-52-08.png)
+<br>
+Trouble shooting<br>
+<br>
+If Ranger audit is activated after BigSQL Ranger plugin was enabled, configuring BigSQL Ranger audit should be configured manually. 
+https://www.ibm.com/support/knowledgecenter/en/SSCRJT_6.0.0/com.ibm.swg.im.bigsql.doc/doc/admin_ranger_audit_enable.html
+<br>
+If Ranger BigSQL entries are not visible in Ranger audit, verify 
+
 
 
