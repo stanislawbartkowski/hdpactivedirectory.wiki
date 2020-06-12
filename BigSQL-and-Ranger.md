@@ -106,7 +106,8 @@ Trouble shooting<br>
 If Ranger audit is activated after BigSQL Ranger plugin was enabled, configuring BigSQL Ranger audit should be configured manually. 
 https://www.ibm.com/support/knowledgecenter/en/SSCRJT_6.0.0/com.ibm.swg.im.bigsql.doc/doc/admin_ranger_audit_enable.html
 <br>
-If Ranger BigSQL entries are not visible in Ranger audit, verify 
+If Ranger BigSQL entries are not visible in Ranger audit, verify Infra Solr->Configs->Advanced->Advanced infra-solr-security-json->Ranger audit service users. Add *bigsql* user if not included and restart *Infra Solr* component.
+
 
 
 
