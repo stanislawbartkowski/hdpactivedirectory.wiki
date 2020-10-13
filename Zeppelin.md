@@ -83,8 +83,9 @@ activeDirectoryRealm.hadoopSecurityCredentialPath = jceks://file/etc/zeppelin/co
 ```
 Restart Zeppelin and test again.
 # Enable SSL/TSL connection
-Secure Zeppelin UI connection using self-signed certificate and server certificate only.<br>
-Generate self signed sertificate.<br>
+Use self-signed certificates or CA-signed certificates. Self-signed certificates encrypt the communication, CA-signed additionally makes the service secure and trusted.<br>
+
+Generate self-signed certificate.<br>
 > keytool -genkey -keyalg RSA -alias zeppelin -keystore zeppelin-keystore.jks -validity 365 -keysize 2048<br>
 <br>
 Make sure that for CN field, a valid Zeppelin full hostname is entered.<br>
