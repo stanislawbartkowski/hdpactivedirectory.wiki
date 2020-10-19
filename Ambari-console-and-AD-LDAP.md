@@ -185,7 +185,7 @@ The user are synchronized on demand by running the command:
 More details: https://docs.hortonworks.com/HDPDocuments/HDP3/HDP-3.1.0/ambari-authentication-ldap-ad/content/authe_ldapad_synchronizing_ldap_users_and_groups.html<br>
 There is no single synchronization strategy.<br>
 If LDAP database is small and managed by Ambari administrator then *--all* strategy is enough.<br>
-In the case of an enterprise Active Directory or LDAP server, it is not recommended approach. Hundreds, or thousands of users, the majority of them having nothing in common with Hadoop cluster, can be imported into Ambari console which is not appropriate. <br>One method is to create a separate container in AD/LDAP and use container DN as Search Base for synchronization and limiting the number of users eligible for synchronization.<br>
+In the case of an enterprise Active Directory or LDAP server, it is not recommended approach. Hundreds, or thousands of users, the majority of them having nothing in common with Hadoop cluster will be imported into Ambari console which is not appropriate. <br>One method is to create a separate container in AD/LDAP and use container DN as Search Base for synchronization and limiting the number of users eligible for synchronization.<br>
 Another method is to use *--users* or *--groups* parameter. For instance, create a separate group, *ambariusers* and use *--groups* option. Only users belonging to the *ambariusers* group would be imported.<br>
 
 The file should contain a comma-separated list of users/groups.<be>
