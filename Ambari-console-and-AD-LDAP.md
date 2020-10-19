@@ -93,6 +93,7 @@ Collect all necessary information
 
 ## Configure Ambari server console for Active Directory
 > ambari-console setup-ldap<br>
+
 As "type of LDAP" choose AD. Provide prepared information when required and accept defaults otherwise.<br>
 Sample session:<br>
 ```bash
