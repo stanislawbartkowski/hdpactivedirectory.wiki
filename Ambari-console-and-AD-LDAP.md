@@ -92,7 +92,7 @@ Collect all necessary information
 | Bind DN Password | The password of proxy user | ****
 
 ## Configure Ambari server console for Active Directory
-> ambari-console setup-ldap<br>
+> ambari-server setup-ldap<br>
 
 As "type of LDAP" choose AD. Provide prepared information when required and accept defaults otherwise.<br>
 Sample session:<br>
