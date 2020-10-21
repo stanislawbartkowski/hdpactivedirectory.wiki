@@ -21,7 +21,8 @@ Below are practical step for OpenLDAP and non-secure LDAP
 | atlas.authentication.method.ldap.bind.dn | Bind,proxy user, good practice to have read-only user here | uid=proxy,ou=users,dc=sb,dc=com
 | atlas.authentication.method.ldap.bind.password | Password for bind user | secret
 | atlas.authentication.method.ldap.referral | | ignore
-| atlas.authentication.method.ldap.user.searchfilter |  | (uid={0})
+| atlas.authentication.method.ldap.groupSearchFilter | | (cn={0})
+| atlas.authentication.method.ldap.user.searchfilter |  | (cn={0})
 | atlas.authentication.method.ldap.default.role | | ROLE_USER 
 
 ### Run ldapsearch command
@@ -46,4 +47,16 @@ result: 0 Success
 # numEntries: 6
 
 ```
-### 
+### Configure Atlas
+
+Ambari->Atlas->Configs->Advanced<br>
+
+Authentication Method->**Enable LDAP Authentication**
+LDAP/AD -> Select **LDAP**
+
+Fill the form with all information collected. Some properties are default, do not change.
+
+Restart Atlas
+
+
+
