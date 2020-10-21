@@ -9,7 +9,8 @@ https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/installing-atlas/content/a
 
 Below are practical step for OpenLDAP and non-secure LDAP
 
-Collect necessary information
+
+### Collect necessary information
 | Parameter | Description | Sample value
 | -------- | ----------- | ----------- |
 | atlas.authentication.method.ldap.url | URL to access OpenLDAP | (non-secure) ldap://thinkde:389 
@@ -23,5 +24,26 @@ Collect necessary information
 | atlas.authentication.method.ldap.user.searchfilter |  | (uid={0})
 | atlas.authentication.method.ldap.default.role | | ROLE_USER 
 
+### Run ldapsearch command
 
+Run the command, make sure that bind user and password are valid and that bind user is authorized to scan the LDAP tree
 
+> ldapsearch -x -H ldap://thinkde:389 -b cn=proxy,ou=users,dc=sb,dc=com -D "dc=sb,dc=com" -w secret
+```
+.............
+# admins, groups, sb.com
+dn: cn=admins,ou=groups,dc=sb,dc=com
+cn: admins
+member: cn=admin
+objectClass: groupOfNames
+objectClass: top
+
+# search result
+search: 2
+result: 0 Success
+
+# numResponses: 7
+# numEntries: 6
+
+```
+### 
