@@ -27,7 +27,7 @@ Below are practical step for OpenLDAP and non-secure LDAP
 | atlas.authentication.method.ldap.bind.dn | Bind,proxy user, good practice to have read-only user here | uid=proxy,ou=users,dc=sb,dc=com
 | atlas.authentication.method.ldap.bind.password | Password for bind user | secret
 | atlas.authentication.method.ldap.referral | | ignore
-| atlas.authentication.method.ldap.groupSearchFilter | | (member=cn={0})
+| atlas.authentication.method.ldap.groupSearchFilter | | (member=cn={1})
 | atlas.authentication.method.ldap.user.searchfilter |  | (cn={0})
 | atlas.authentication.method.ldap.default.role | | ROLE_USER 
 
