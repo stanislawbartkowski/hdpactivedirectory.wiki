@@ -14,7 +14,7 @@ Below are practical step for OpenLDAP and non-secure LDAP
 | Parameter | Description | Sample value
 | -------- | ----------- | ----------- |
 | atlas.authentication.method.ldap.url | URL to access OpenLDAP | (non-secure) ldap://thinkde:389 
-| atlas.authentication.method.ldap.userDNpattern | Pattern to create LDAP DN using user login name | uid={0},ou=users,dc=sb,dc=com
+| atlas.authentication.method.ldap.userDNpattern | Pattern to create LDAP DN using user login name | cn={0},ou=users,dc=sb,dc=com
 | atlas.authentication.method.ldap.groupSearchBase | Search base for groups | ou=groups,dc=sb,dc=com |
 | atlas.authentication.method.ldap.groupRoleAttribute | Attribute to get groups name | cn
 | atlas.authentication.method.ldap.base.dn | LDAP search base | dc=sb,dc=com
