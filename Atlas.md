@@ -1,6 +1,6 @@
-# Atlas and LDAP/AS
+# Atlas and LDAP/AD
 
-Enabling Atlas for LDAP/AP authentication is simple and straightforward.
+Enabling Atlas for LDAP/AD authentication is simple and straightforward.
 
 https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/installing-atlas/content/authentication_settings.html
 
