@@ -7,6 +7,12 @@ https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/installing-atlas/content/a
 
 ## Atlas and LDAP
 
+**Important:** in the end, I was unable to activate on OpenLDAP. This solution is not working. It seems that Atlas authenticator is adding an additional filter to group searching and this filter is rejected by OpenLDAP as "not found".
+```
+ op=0 SRCH attr=cn objectClass javaSerializedData javaClassName javaFactory javaCodeBase javaReferenceAddress javaClassNames javaRemoteLocation
+```
+
+
 Below are practical step for OpenLDAP and non-secure LDAP
 
 
@@ -21,7 +27,7 @@ Below are practical step for OpenLDAP and non-secure LDAP
 | atlas.authentication.method.ldap.bind.dn | Bind,proxy user, good practice to have read-only user here | uid=proxy,ou=users,dc=sb,dc=com
 | atlas.authentication.method.ldap.bind.password | Password for bind user | secret
 | atlas.authentication.method.ldap.referral | | ignore
-| atlas.authentication.method.ldap.groupSearchFilter | | (cn={0})
+| atlas.authentication.method.ldap.groupSearchFilter | | (member=cn={0})
 | atlas.authentication.method.ldap.user.searchfilter |  | (cn={0})
 | atlas.authentication.method.ldap.default.role | | ROLE_USER 
 
