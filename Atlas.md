@@ -51,7 +51,8 @@ result: 0 Success
 
 Ambari->Atlas->Configs->Advanced<br>
 
-Authentication Method->**Enable LDAP Authentication**
+Authentication Method->**Enable LDAP Authentication**<br>
+
 LDAP/AD -> Select **LDAP**
 
 Fill the form with all information collected. Some properties are default, do not change.
