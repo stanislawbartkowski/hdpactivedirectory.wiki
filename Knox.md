@@ -349,6 +349,28 @@ To enable PAM authentication, specify Shiro PAM provider in *Knox -> Config -> A
    </param>
 </provider>
 ```
+## Knox UI
+Knox UI is controlled by *Advanced knoxsso-topology* panel. As a default, it is configured to use *Demo OpenLDAP* and is not impacted by "Advanced topology* settings<br>
+
+In order to switch Knox UI authentication to an external AD/LDAP, modify two parameters leaving all other untouched.
+<br>
+| Parameter | Description | Sample value 
+| ------------ | ---------------- |
+| main.ldapRealm.contextFactory.url | AD/LDAP URL | ldap://verse1.fyre.ibm.com:389 (non-secure)
+| main.ldapRealm.userDnTemplate | Template to transform user login name into LDAP DN | (AD example) CN={0},cn=centos,dc=fyre,dc=net
+<br>
+
+Another task is to specify users with *admin* authority. Otherwise, even after successful authentication, the non-admin user will be presented with almost dead Knox UI panel. As a default, only *admin* login name has *admin* privileges.
+
+Advanced gateway-site<br>
+
+| Parameter | Description | Sample value 
+| ------------ | ---------------- |
+| gateway.knox.admin.users | List of comma-separated user login names with admin authority | admin,user1,guest
+| gateway.knox.admin.groups | List of groups with admin authority, not used unless groups activated | admin,users
+
+<br>
+
 ### Additional remarks<br>
 Command line knoxcli.sh is only partially enabled for PAM authentication.
 * *knoxcli.sh user-auth-test --u \<user\> --cluster default*  : works
