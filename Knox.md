@@ -364,7 +364,7 @@ Another task is to specify users with *admin* authority. Otherwise, even after s
 
 Advanced gateway-site<br>
 
-| Parameter | Description | Sample value 
+| Parameter | Description | Sample value |
 | ------------ | ---------------- |
 | gateway.knox.admin.users | List of comma-separated user login names with admin authority | admin,user1,guest
 | gateway.knox.admin.groups | List of groups with admin authority, not used unless groups activated | admin,users
