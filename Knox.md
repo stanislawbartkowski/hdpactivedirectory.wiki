@@ -362,11 +362,11 @@ In order to switch Knox UI authentication to an external AD/LDAP, modify two par
 <br>
 
 In the case of AD, it is also possible to authenticate using AD credentials directly. 
-
+<br>
 | Parameter | Description | Sample value 
 | ------------ | ---------------- | ------------- |
 | main.ldapRealm.userDnTemplate | Template to transform user login name into AD credentails | CN={0}@FYRE.NET
-
+<br>
 Another task is to specify users with *admin* authority. Otherwise, even after successful authentication, the non-admin user will be presented with almost dead Knox UI panel. As a default, only *admin* login name has *admin* privileges.
 
 Advanced gateway-site<br>
