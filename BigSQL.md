@@ -6,10 +6,10 @@ After the change, AD authentication is enabled and the user can connect to BigSQ
 BigSQL -> Configs -> Advanced bigsql-users-env
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-06%2014-52-55.png)
 If not, activate and restart BigSQL. After enabling, verify that */etc/pam.d/db2 file* exists.
-# CPD, Cloudera
+# CDP, Cloudera
 https://www.ibm.com/support/knowledgecenter/SSCRJT_7.1.0/com.ibm.swg.im.bigsql.doc/doc/bi_admin_biga_enable_authentication.html
 
->  /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-config -enablePam
+> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-config -enablePam<br>
 
 Restart BigSQL after the change.
 
