@@ -29,6 +29,3 @@ Restart Ranger and verify that LDAP/AD synchronization happened and the expected
 
 # Enable Ranger authorization for services
 
-https://docs.cloudera.com/cloudera-manager-ibm/7.2.3/installation/topics/cdpdc-additional-steps-ranger.html
-
-# Basic HDFS authorization test
