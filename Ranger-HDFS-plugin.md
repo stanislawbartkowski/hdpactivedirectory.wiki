@@ -1,6 +1,10 @@
 # Ranger HDFS plugin
 After enabling Ranger HDFS plugin, the access to HDFS file system is supervised by Ranger. There are some good practices related to it: https://hortonworks.com/blog/best-practices-in-hdfs-authorization-with-apache-ranger <br>
+
+Cloudera CDP: https://docs.cloudera.com/cloudera-manager-ibm/7.2.3/installation/topics/cdpdc-additional-steps-ranger.html
+
 # Test
+
 The very important test is to verify that group privileges declared in Ranger are handed down to group members. <br>
 Run the following simple test.<br>
 Assume that *user2* belongs to *dataadmin* group, *user3* belongs *datascience* group and *user1* does not belong to any of these groups whatsoever. Create */apps/datalake* directory and give *dataadmin* group read/write access to the directory, *datascience* group has read-only permission, and all other groups are excluded from accessing the directory.<br>
