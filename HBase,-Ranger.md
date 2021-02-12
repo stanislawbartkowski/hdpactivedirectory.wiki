@@ -18,9 +18,9 @@ In CPD cluster, *hbase* cannot be accessed directly. Create alternative *hbase* 
 > hbase shell<br>
 >> create_namespace 'datalake'<br>
 # Test description
-* *user2*/*dataadmin* - can create and load data into HBase any table in *datalake* namespace
-* *user3*/*datascience* - is allowed only to read data in *datalake* namespace, cannot modify anything
-* *user1* - is denied any access to *datalake* namespace.
+* *user2*:*dataadmin* - can create and load data into HBase any table in *datalake* namespace
+* *user3*:*datascience* - is allowed only to read data in *datalake* namespace, cannot modify anything
+* *user1*:(no group) - is denied any access to *datalake* namespace.
 # Create Ranger policy 
 As _HBase table_ enter _datalake:*_. The policy should be defined at the group level.<br>
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-06-20%2021-30-46.png)
