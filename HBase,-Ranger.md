@@ -132,11 +132,11 @@ HDFS, custome core-site.xml
 
 Restart all services affected.
 ## Start and stop
-* HDP
+* HDP : 
 HBase REST API is not enabled as a default. Should be manually activated when the cluster is started.
 As *hbase* user on the host where HBase Master is installed.<br>
 >  /usr/hdp/current/hbase-master/bin/hbase-daemon.sh start rest -p 9090<br>
-* CDP
+* CDP : 
 https://docs.cloudera.com/runtime/7.2.6/accessing-hbase/topics/hbase-installing-rest-server-using-cm.html
 
 Wait several minutes until the service is ready.<br>
