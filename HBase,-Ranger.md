@@ -10,6 +10,9 @@ Make sure that AD test users are prepared according to https://github.com/stanis
 Enable Ranger plugin for HBase.<br>
 
 As *hbase* superuser, create HBase namespace *datalake*
+
+In CPD cluster, *hbase* cannot be accessed directly. Create alternative *hbase* superuser. https://github.com/stanislawbartkowski/wikis/wiki/IBM-BigSQL-and-Cloudera#hbase<br>
+
 > su - hbase<br>
 > kinit<br>
 > hbase shell<br>
