@@ -9,7 +9,7 @@ Make sure that AD test users are prepared according to https://github.com/stanis
 
 Enable Ranger plugin for HBase.<br>
 
-As *hbase* user, create HBase namespace *datalake*
+As *hbase* superuser, create HBase namespace *datalake*
 > su - hbase<br>
 > kinit<br>
 > hbase shell<br>
