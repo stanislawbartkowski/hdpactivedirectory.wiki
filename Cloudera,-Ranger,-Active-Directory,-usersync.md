@@ -24,8 +24,9 @@ There is plenty of possible configuration options, but below is a good starting 
 <br>
 Restart Ranger and verify that LDAP/AD synchronization happened and the expected number of users is incorporated.<br>
 
-
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202021-02-12%2001-17-05.png)
 
 # Enable Ranger authorization for services
+
+https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Ranger-HDFS-plugin
 
