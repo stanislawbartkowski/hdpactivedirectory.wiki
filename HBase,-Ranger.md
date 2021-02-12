@@ -140,13 +140,17 @@ As *hbase* user on the host where HBase Master is installed.<br>
 https://docs.cloudera.com/runtime/7.2.6/accessing-hbase/topics/hbase-installing-rest-server-using-cm.html
 
 Wait several minutes until the service is ready.<br>
-Verify that the server is responding.<br>
+HDP: Verify that the server is responding.<br>
 >  nc -vz localhost 9090
 ```
 Ncat: Version 7.50 ( https://nmap.org/ncat )
 Ncat: Connected to 127.0.0.1:9090.
 Ncat: 0 bytes sent, 0 bytes received in 0.01 seconds.
 ```
+CDP: default port is 8085
+>  nc -zv pimiento3 8085
+<br>
+
 > curl -ik --negotiate -u : -H "Accept: text/xml" -X GET "http://http://hurds1.fyre.ibm.com:9090/version"<br>
 ```
 ...............
