@@ -1,6 +1,7 @@
 https://docs.cloudera.com/runtime/7.2.6/security-ranger-authentication-unix-ldap-ad/topics/security-ranger-authentication-ad-integration-usersync.html
 
-Prepare necessary information<br>
+Prepare necessary data.<br>
+
 | Information | Sample value |
 | ----- | ----- |
 | AD/LADP URL | ldap://verse1.fyre.net
@@ -22,5 +23,6 @@ There is plenty of possible configuration options, but below is a good starting 
 
 <br>
 Restart Ranger and verify that LDAP/AD synchronization happened and the expected number of users is incorporated.<br>
+
 
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202021-02-12%2001-17-05.png)
