@@ -23,7 +23,8 @@ https://github.com/stanislawbartkowski/hdpactivedirectory#ad-users-and-groups-us
 * *User3* is a member of *datascience* group and can access and read data in *datalake* but cannot modify anything. 
 * *User1* does not belong to any groups, thus should be denied any access try.
 
-Firstly create an adequate Ranger Policy.
+Firstly create an adequate Ranger Policy. In Cloudera Ranger, the name of the Hive policy is *HADOOP SQL*.
+
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2020-02-52.png)
 ### As *user2*
 >kinit user2<br>
