@@ -16,6 +16,9 @@ Beeline version 1.2.1000.2.6.5.1050-37 by Apache Hive
 https://hortonworks.com/blog/best-practices-for-hive-authorization-using-apache-ranger-in-hdp-2-2/<br>
 ### Test
 Prepare a simple test. 
+
+https://github.com/stanislawbartkowski/hdpactivedirectory#ad-users-and-groups-used-for-testing
+
 * *User2* belongs to *dataadmin* group and has granted all privileges in database *datalake*
 * *User3* is a member of *datascience* group and can access and read data in *datalake* but cannot modify anything. 
 * *User1* does not belong to any groups, thus should be denied any access try.
