@@ -264,7 +264,16 @@ Server: Jetty(9.4.12.v20180830)
 ```
 # Test Knox HBase
 The tests are exactly the same as for HBase REST API directly. The only difference is that instead of the URL of HBase REST API, the Knox URL should be used. <br>
-The tests assume that Knox host name is *a1.fyre.ibm.com* and the Knox port is *8443*.
+The tests assume that Knox hostname is *a1.fyre.ibm.com* and the Knox port is *8443*.
+
+Cloudera: In Cloudera, topology name is *cdp-proxy-api*, example *curl* call is:
+
+> curl -ik --negotiate -u : -H "Accept: text/xml" -X GET "https://pimiento1.fyre.ibm.com:8443/gateway/cdp-proxy-api/hbase/version" <br>
+
+Cloudera: during my test, I was unable to authorize using Kerberos ticket, *--negotiate -u : *. Only providing user credentials gave access to the service.
+
+> curl -ik --negotiate -u user1:password -H "Accept: text/xml" -X GET "https://pimiento1.fyre.ibm.com:8443/gateway/cdp-proxy-api/hbase/version"<br>
+
 ## Test as *user1*
 The access should be denied.
 > curl -ik --negotiate -u :  -H "Accept: text/xml" -X GET  "https://a1.fyre.ibm.com:8443/gateway/default/hbase/datalake:testdata/*" 
