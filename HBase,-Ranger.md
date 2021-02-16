@@ -93,6 +93,7 @@ ERROR: org.apache.hadoop.hbase.security.AccessDeniedException: Insufficient perm
 # HBase REST API
 ## Security gap
 There is a mistake in HDP 3.1. HBase REST API does not impersonate users, all activities are executed as *hbase* user. It means that any user having access to the HBase REST API server has full privileges in HBase regardless of any security settings. The fix is to replace *hbase-rest* jar delivered with the standard HDP payloads with the latest *hbase-rest* version. The test was conducted using *rel/2.2.0* GitHub version.<br>
+The same problem persists in Cloudera, CDP 7.1.4. The workaround below was tested only for HDP.<br>
 
 > git clone https://github.com/apache/hbase.git -b branch-2.0<br>
 > cd hbase<br>
@@ -147,8 +148,8 @@ Ncat: Version 7.50 ( https://nmap.org/ncat )
 Ncat: Connected to 127.0.0.1:9090.
 Ncat: 0 bytes sent, 0 bytes received in 0.01 seconds.
 ```
-CDP: default port is 8085
->  nc -zv pimiento3 8085
+CDP: default port is 20550
+>  nc -zv pimiento3 20550
 <br>
 
 > curl -ik --negotiate -u : -H "Accept: text/xml" -X GET "http://http://hurds1.fyre.ibm.com:9090/version"<br>
