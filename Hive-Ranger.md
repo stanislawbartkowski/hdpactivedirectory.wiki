@@ -25,7 +25,7 @@ https://github.com/stanislawbartkowski/hdpactivedirectory#ad-users-and-groups-us
 
 Create an adequate Ranger Policy. 
 
-Cloudera: The name of Ranger Hive Manager entry is *HADOOP SQL*. Make sure that Hive is enabled for Ranger<br>
+Cloudera: The name of Ranger Hive Manager entry is *HADOOP SQL*. Make sure that *Hive* and *Hive on Tez* is enabled for Ranger<br>
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202021-02-16%2015-59-35.png)
 
 ![alt](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202019-02-12%2020-02-52.png)
