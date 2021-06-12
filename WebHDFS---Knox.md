@@ -17,7 +17,7 @@ Make sure that Kerberos ticket is obtained or run *kinit* command. The response 
 ..............
 ```
 (Cloudera CDP)
-On Cloudera CDP, the WebHDFS port is the same as *dfs.namenode.http-address*/<br>
+On Cloudera CDP, the WebHDFS port is the same as *dfs.namenode.http-address*<br>
 
 > vi /etc/hadoop/conf/hdfs-site.xml<br>
 ```
