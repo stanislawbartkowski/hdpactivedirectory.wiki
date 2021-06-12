@@ -16,6 +16,19 @@ Make sure that Kerberos ticket is obtained or run *kinit* command. The response 
 {"accessTime":0,"blockSize":0,"childrenNum":1,"fileId":16399,"group":"hdfs","length":0,"modificationTime":1549221563793,"owner":"hdfs","pathSuffix":"hdp","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
 ..............
 ```
+(Cloudera CDP)
+On Cloudera CDP, the WebHDFS port is the same as *dfs.namenode.http-address*/<br>
+
+> vi /etc/hadoop/conf/hdfs-site.xml<br>
+```
+ <property>
+    <name>dfs.namenode.http-address</name>
+    <value>inimical1.fyre.ibm.com:9870</value>
+  </property>
+```
+The URL for WebHDFS access.<br>
+> curl -i -k --negotiate -u : -X GET http://inimical1:9870/webhdfs/v1/?op=LISTSTATUS<br>
+
 # Modify HDFS property
 Verify the value of *hadoop.proxyuser.knox.groups* property in HDFS panel. HDFS -> Advanced -> Custom core-site. The default value is *users*. Change it to * (all groups) or provide a list of groups separated by coma allowed to access HDFS thorugh Knox service. If not done or user requesting the access does not belong to group enlisted, the error is thrown like:
 ```
