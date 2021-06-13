@@ -14,6 +14,9 @@ https://www.ibm.com/support/knowledgecenter/SSCRJT_7.1.0/com.ibm.swg.im.bigsql.d
 Restart BigSQL after the change.
 
 # Modify /etc/pam.d/db2 file
+
+(required also for CDP cluster)<br>
+
 Replace all *pam_ldap.so* with *pam_sss.so*. After modification, the file should be like:
 ```
 #%PAM-1.0
