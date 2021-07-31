@@ -1,6 +1,6 @@
 https://docs.cloudera.com/runtime/7.2.6/security-ranger-authentication-unix-ldap-ad/topics/security-ranger-authentication-ad-integration-usersync.html
 
-Prepare necessary data.<br>
+# Prepare necessary data
 
 | Information | Sample value |
 | ----- | ----- |
@@ -8,6 +8,8 @@ Prepare necessary data.<br>
 | User search base | CN=centos,DC=fyre,DC=net
 | Read-only bind user | CN=hadoopsearch,CN=centos,DC=fyre,DC=net
 | Bind user password | secret
+
+# User synchronization
 
 There is plenty of possible configuration options, but below is a good starting point.<br>
 
