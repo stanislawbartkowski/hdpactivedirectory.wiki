@@ -26,6 +26,16 @@ Restart Ranger and verify that LDAP/AD synchronization happened and the expected
 
 ![](https://github.com/stanislawbartkowski/hdpactivedirectory/blob/master/img/Zrzut%20ekranu%20z%202021-02-12%2001-17-05.png)
 
+# Group synchronization
+
+* Usersync Enable User Search, ranger.usersync.user.searchenabled  : *true*
+* Usersync Enable Group Search First, ranger.usersync.group.search.first.enabled : *true*
+* Usersync User Group Name Attribute, ranger.usersync.ldap.user.groupnameattribute : *sAMAccountName*
+* Usersync Group Object Class, ranger.usersync.group.objectclass: *group*
+* Usersync Group Member Attribute,ranger.usersync.group.memberattributename : *member*
+* Usersync Group Search Base,ranger.usersync.group.searchbase: *CN=centos,DC=fyre,DC=net*
+
+
 # Enable Ranger authorization for services
 
 https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Ranger-HDFS-plugin
